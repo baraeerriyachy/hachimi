@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="20" height="15" tilewidth="30" tileheight="30" infinite="1" nextlayerid="7" nextobjectid="1">
+ <tileset firstgid="1" source="../../tsx/animate.tsx"/>
+ <tileset firstgid="11" source="../../tsx/entity.tsx"/>
+ <layer id="3" name="Base" width="20" height="15">
+  <data encoding="csv"/>
+ </layer>
+ <layer id="2" name="Ground" width="20" height="15">
+  <data encoding="csv"/>
+ </layer>
+ <layer id="6" name="Obstacle" width="20" height="15">
+  <data encoding="csv"/>
+ </layer>
+ <objectgroup id="5" name="Animate_id"/>
+ <layer id="4" name="Animate" width="20" height="15">
+  <data encoding="csv"/>
+ </layer>
+ <layer id="1" name="Entity" width="20" height="15">
+  <data encoding="csv"/>
+ </layer>
+</map>

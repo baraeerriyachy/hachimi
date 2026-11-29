@@ -2,6 +2,7 @@ package fr.ul.acl.model;
 
 import java.util.*;
 import java.awt.Point;
+import java.awt.geom.Rectangle2D;
 
 public class Plateau {
     private final int largeur;
@@ -52,21 +53,60 @@ public class Plateau {
         return grid[x][y].getTrigger();
     }
 
-    public boolean isFree(Position p) {
-        for (int x = p.xPrev(); x <= p.xNext(); x++) {
-            for (int y = p.yPrev(); y <= p.yNext(); y++) {
-                if (grid[x][y].getType() == Block.Type.WALL)
-                {
-                    Trigger t = grid[x][y].getTrigger();
-                    if(t == null)  
-                        return false;
-                    return t.isActivated();
+    public int isFree(Position p) {
+    boolean empty = false;
+
+    for (int x = p.xPrev(); x <= p.xNext(); x++) {
+        for (int y = p.yPrev(); y <= p.yNext(); y++) {
+
+            Block block = grid[x][y];
+
+            if (block == Block.EMPTY) {
+                empty = true;
+                continue;
+            }
+
+            if (block.getType() != Block.Type.WALL) {
+                continue;
+            }
+
+            Trigger t = block.getTrigger();
+
+            // Trigger-controlled wall (door)
+            if (t != null) {
+                if (!t.isActivated()) {
+                    return 1;
+                }
+                continue;
+            }
+
+            List<Rectangle2D.Double> shapes = block.getCollisionShape();
+
+            // Regular wall without a custom collision shape
+            if (shapes == null || shapes.isEmpty()) {
+                return 1;
+            }
+
+            for (Rectangle2D.Double shape : shapes) {
+
+                double left = x + shape.x;
+                double right = left + shape.width;
+                double top = y + shape.y;
+                double bottom = top + shape.height;
+                
+
+                if (p.x < right &&
+                    p.x + 1 > left &&
+                    p.y < bottom &&
+                    p.y + 1 > top) {
+                    return 1;
                 }
             }
         }
-
-        return true;
     }
+
+    return empty ? 2 : 0;
+}
 
     public BlockEffects interact(Position p) {
         int damage = 0;

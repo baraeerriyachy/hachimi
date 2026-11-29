@@ -20,7 +20,7 @@ public class Position {
     }
 
     public int yNext(){
-        return (int) Math.ceil(y - MARGIN);
+        return (int) Math.ceil(y);
     }
 
     public int xPrev(){

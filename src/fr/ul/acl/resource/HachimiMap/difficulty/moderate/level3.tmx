@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<map version="1.10" tiledversion="1.12.2" orientation="orthogonal" renderorder="right-down" width="19" height="15" tilewidth="30" tileheight="30" infinite="0" nextlayerid="10" nextobjectid="217">
+ <tileset firstgid="1" source="../../tsx/animate.tsx"/>
+ <tileset firstgid="11" source="../../tsx/entity.tsx"/>
+ <tileset firstgid="14" source="../../tsx/dungeon_walls_floor.tsx"/>
+ <tileset firstgid="507" source="../../tsx/coast.tsx"/>
+ <tileset firstgid="1435" source="../../tsx/spike.tsx"/>
+ <layer id="6" name="Ground" width="19" height="15">
+  <data encoding="csv">
+264,264,262,0,152,152,152,152,152,152,152,1240,0,0,0,0,0,0,0,
+264,261,264,0,152,152,152,152,152,152,152,1293,0,1262,1263,1263,1263,1264,0,
+0,209,210,174,152,152,152,152,152,152,152,3221226421,1354,1355,152,152,152,1353,1354,
+152,152,152,152,152,152,152,152,152,152,152,152,152,152,152,152,152,1002,1002,
+152,152,152,152,152,152,152,152,152,152,152,152,152,152,152,152,152,1002,1002,
+152,152,152,152,152,152,152,152,152,152,152,152,152,152,152,152,152,152,152,
+1321,1252,949,947,1238,1238,1321,1321,1321,1321,1321,1239,152,152,152,152,152,152,152,
+1241,1281,952,950,1267,1267,1241,1241,238,1241,1241,1291,152,152,152,152,152,152,152,
+0,1325,1326,1353,1264,0,0,0,0,0,0,1291,152,152,152,152,152,152,152,
+1263,1354,1355,1251,1283,0,0,83,84,85,0,1291,1306,1306,152,152,152,152,152,
+1292,1002,1002,1324,1309,0,0,1349,1350,1351,0,1291,1306,1306,152,152,947,1031,1031,
+1292,1002,1002,1324,0,1262,987,988,0,1262,1263,1073743063,947,948,948,948,976,1060,1060,
+1292,1002,1002,1324,0,1291,1306,1293,0,1291,1002,1002,1003,977,977,977,1005,0,0,
+1292,1002,1002,1324,0,1291,1306,1293,0,1291,1002,1002,1073742771,973,973,974,0,0,0,
+1292,1002,1002,1353,1354,1355,1306,1293,0,1291,1002,1002,1002,1002,1002,1073742771,973,973,973
+</data>
+ </layer>
+ <layer id="2" name="edge_back" width="19" height="15">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,192,193,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,407,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,221,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,407,305,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <objectgroup id="9" name="Animate_id" visible="0">
+  <object id="55" name="1" type="door" gid="462" x="61.2584" y="267.99" width="30" height="30"/>
+  <object id="56" name="1" type="door" gid="463" x="91.1627" y="267.392" width="30" height="30"/>
+  <object id="57" name="1" type="door" gid="479" x="61.8565" y="299.091" width="30" height="30"/>
+  <object id="58" name="1" type="door" gid="480" x="90.5646" y="299.091" width="30" height="30"/>
+  <object id="59" name="2" type="lever" gid="2" x="182.876" y="356.694" width="30" height="30"/>
+  <object id="61" name="1" type="timed_trap" gid="4" x="31.1483" y="326.603" width="30" height="30"/>
+  <object id="62" name="2" type="timed_trap" gid="4" x="31.3541" y="382.129" width="30" height="30"/>
+  <object id="63" name="2" type="timed_trap" gid="4" x="61.6507" y="415.622" width="30" height="30"/>
+  <object id="66" name="2" type="timed_trap" gid="4" x="182.474" y="413.23" width="30" height="30"/>
+  <object id="68" name="1" type="timed_trap" gid="4" x="61.0526" y="355.813" width="30" height="30"/>
+  <object id="71" name="1" type="timed_trap" gid="4" x="32.1579" y="444.928" width="30" height="30"/>
+  <object id="72" name="1" type="timed_trap" gid="4" x="152.971" y="444.928" width="30" height="30"/>
+  <object id="116" name="2" type="door" gid="462" x="391.498" y="298.5" width="30" height="30"/>
+  <object id="117" name="2" type="door" gid="463" x="421.402" y="297.902" width="30" height="30"/>
+  <object id="118" name="2" type="door" gid="479" x="392.096" y="329.601" width="30" height="30"/>
+  <object id="119" name="2" type="door" gid="480" x="420.804" y="329.601" width="30" height="30"/>
+  <object id="120" name="1" type="timed_trap" gid="4" x="-0.0478469" y="415.622" width="30" height="30"/>
+  <object id="121" name="2" type="timed_trap" gid="4" x="-3.03828" y="354.019" width="30" height="30"/>
+  <object id="122" name="1" type="lever" gid="2" x="540.828" y="237.392" width="30" height="30"/>
+  <object id="123" name="1" type="timed_trap" gid="4" x="-0.0478469" y="115.383" width="30" height="30"/>
+  <object id="124" name="1" type="timed_trap" gid="4" x="32.8469" y="145.885" width="30" height="30"/>
+  <object id="125" name="1" type="timed_trap" gid="4" x="60.3589" y="175.191" width="30" height="30"/>
+  <object id="126" name="2" type="timed_trap" gid="4" x="-0.0478469" y="174.593" width="30" height="30"/>
+  <object id="127" name="2" type="timed_trap" gid="4" x="30.4545" y="202.703" width="30" height="30"/>
+  <object id="128" name="1" type="timed_trap" gid="4" x="90.2632" y="201.507" width="30" height="30"/>
+  <object id="130" name="1" type="timed_trap" gid="4" x="121.868" y="113.888" width="30" height="30"/>
+  <object id="131" name="1" type="timed_trap" gid="4" x="151.175" y="144.39" width="30" height="30"/>
+  <object id="132" name="1" type="timed_trap" gid="4" x="182.976" y="175.191" width="30" height="30"/>
+  <object id="133" name="1" type="timed_trap" gid="4" x="215.88" y="201.507" width="30" height="30"/>
+  <object id="138" name="1" type="timed_trap" gid="4" x="240.831" y="115.832" width="30" height="30"/>
+  <object id="139" name="1" type="timed_trap" gid="4" x="270.138" y="146.334" width="30" height="30"/>
+  <object id="140" name="1" type="timed_trap" gid="4" x="300.939" y="177.135" width="30" height="30"/>
+  <object id="141" name="1" type="timed_trap" gid="4" x="330.843" y="203.451" width="30" height="30"/>
+  <object id="146" name="1" type="timed_trap" gid="4" x="361.047" y="115.832" width="30" height="30"/>
+  <object id="147" name="1" type="timed_trap" gid="4" x="390.354" y="146.334" width="30" height="30"/>
+  <object id="148" name="1" type="timed_trap" gid="4" x="421.155" y="177.135" width="30" height="30"/>
+  <object id="150" name="2" type="timed_trap" gid="4" x="60.8074" y="116.43" width="30" height="30"/>
+  <object id="151" name="2" type="timed_trap" gid="4" x="90.1144" y="146.932" width="30" height="30"/>
+  <object id="152" name="2" type="timed_trap" gid="4" x="122.915" y="177.733" width="30" height="30"/>
+  <object id="153" name="2" type="timed_trap" gid="4" x="152.819" y="204.049" width="30" height="30"/>
+  <object id="156" name="2" type="timed_trap" gid="4" x="240.991" y="175.789" width="30" height="30"/>
+  <object id="157" name="2" type="timed_trap" gid="4" x="273.895" y="202.105" width="30" height="30"/>
+  <object id="158" name="2" type="timed_trap" gid="4" x="180.574" y="118.373" width="30" height="30"/>
+  <object id="159" name="2" type="timed_trap" gid="4" x="210.478" y="144.689" width="30" height="30"/>
+  <object id="160" name="2" type="timed_trap" gid="4" x="300.192" y="118.373" width="30" height="30"/>
+  <object id="162" name="2" type="timed_trap" gid="4" x="361.196" y="176.986" width="30" height="30"/>
+  <object id="163" name="2" type="timed_trap" gid="4" x="393.306" y="203.9" width="30" height="30"/>
+  <object id="164" name="1" type="timed_trap" gid="4" x="90.2632" y="87.2727" width="30" height="30"/>
+  <object id="165" name="2" type="timed_trap" gid="4" x="30.4545" y="86.6746" width="30" height="30"/>
+  <object id="166" name="1" type="timed_trap" gid="4" x="213.992" y="84.208" width="30" height="30"/>
+  <object id="168" name="2" type="timed_trap" gid="4" x="150.352" y="86.1509" width="30" height="30"/>
+  <object id="169" name="2" type="timed_trap" gid="4" x="271.559" y="84.9547" width="30" height="30"/>
+  <object id="170" name="1" type="timed_trap" gid="4" x="360.224" y="232.533" width="30" height="30"/>
+  <object id="171" name="2" type="timed_trap" gid="4" x="423.585" y="235.074" width="30" height="30"/>
+  <object id="172" name="1" type="timed_trap" gid="4" x="390.726" y="261.241" width="30" height="30"/>
+  <object id="173" name="2" type="timed_trap" gid="4" x="450.087" y="263.782" width="30" height="30"/>
+  <object id="176" name="2" type="timed_trap" gid="4" x="391.717" y="84.8436" width="30" height="30"/>
+  <object id="177" name="2" type="timed_trap" gid="4" x="421.996" y="116.018" width="30" height="30"/>
+  <object id="178" name="2" type="timed_trap" gid="4" x="510.138" y="87.236" width="30" height="30"/>
+  <object id="179" name="2" type="timed_trap" gid="4" x="540.417" y="118.41" width="30" height="30"/>
+  <object id="180" name="1" type="timed_trap" gid="4" x="480.571" y="116.729" width="30" height="30"/>
+  <object id="181" name="1" type="timed_trap" gid="4" x="511.372" y="147.53" width="30" height="30"/>
+  <object id="186" name="1" type="timed_trap" gid="4" x="540.23" y="176.986" width="30" height="30"/>
+  <object id="187" name="1" type="timed_trap" gid="4" x="420.407" y="59.1627" width="30" height="30"/>
+  <object id="188" name="2" type="timed_trap" gid="4" x="481.617" y="58.5646" width="30" height="30"/>
+  <object id="189" name="2" type="timed_trap" gid="4" x="481.225" y="175.789" width="30" height="30"/>
+  <object id="190" name="2" type="timed_trap" gid="4" x="510.325" y="204.498" width="30" height="30"/>
+  <object id="191" name="2" type="timed_trap" gid="4" x="93.067" y="444.928" width="30" height="30"/>
+  <object id="192" name="1" type="timed_trap" gid="4" x="333.302" y="352.823" width="30" height="30"/>
+  <object id="193" name="1" type="timed_trap" gid="4" x="454.115" y="352.823" width="30" height="30"/>
+  <object id="194" name="2" type="timed_trap" gid="4" x="394.211" y="352.823" width="30" height="30"/>
+  <object id="201" name="1" type="timed_trap" gid="4" x="360.598" y="445.526" width="30" height="30"/>
+  <object id="202" name="1" type="timed_trap" gid="4" x="481.411" y="445.526" width="30" height="30"/>
+  <object id="203" name="2" type="timed_trap" gid="4" x="421.507" y="445.526" width="30" height="30"/>
+  <object id="207" name="2" type="timed_trap" gid="4" x="300.191" y="446.124" width="30" height="30"/>
+  <object id="213" name="1" type="timed_trap" gid="4" x="395.204" y="416.519" width="30" height="30"/>
+  <object id="214" name="2" type="timed_trap" gid="4" x="335.797" y="417.117" width="30" height="30"/>
+  <object id="215" name="1" type="timed_trap" gid="4" x="300.191" y="383.325" width="30" height="30"/>
+  <object id="216" name="1" type="timed_trap" gid="4" x="300.191" y="54.9761" width="30" height="30"/>
+ </objectgroup>
+ <layer id="3" name="Obstacle" width="19" height="15">
+  <data encoding="csv">
+0,0,0,157,83,84,84,84,85,0,0,288,0,0,0,0,0,0,0,
+0,0,0,157,185,101,101,101,102,0,0,305,0,0,0,0,0,0,0,
+173,0,0,0,0,0,0,0,0,0,0,305,0,0,0,288,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,305,0,0,0,305,0,0,0,
+0,0,0,0,1742,0,0,0,0,0,0,390,0,0,1742,305,0,0,0,
+0,0,0,0,0,0,0,1742,0,0,0,0,0,0,0,305,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,390,0,0,0,
+0,0,0,0,0,0,0,134,0,136,0,0,0,0,0,0,104,105,0,
+338,338,0,0,341,0,0,168,169,170,0,0,0,0,0,0,313,315,0,
+357,357,0,0,358,0,0,0,0,0,0,337,338,0,0,84,330,332,340,
+0,0,0,1742,0,0,0,0,0,0,0,354,355,0,0,357,347,349,357,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,1742,0,0,0,0,0,0,1742,0,0,1742,0,0,0,0,0,0,
+0,0,0,1742,0,1742,0,0,0,0,0,0,0,0,0,1742,0,0,0,
+0,0,0,0,0,0,0,1742,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <layer id="7" name="edge_front" width="19" height="15">
+  <data encoding="csv">
+0,0,0,0,0,458,459,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,475,476,0,0,0,0,0,0,0,0,271,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,1729,0,0,0,0,0,0,0,0,0,1729,0,0,0,0,
+0,0,0,0,0,0,0,1729,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+321,323,445,446,324,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,320,321,445,446,321,0,0,323,
+0,0,0,1729,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,1651,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,1729,0,0,0,0,0,0,1729,0,0,1729,0,0,0,0,0,0,
+0,0,0,1729,0,1729,0,0,0,0,0,0,0,0,0,1729,0,0,0,
+0,0,0,0,0,0,0,1729,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+</data>
+ </layer>
+ <layer id="4" name="Animate" width="19" height="15" visible="0">
+  <data encoding="csv">
+0,0,0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,6,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,10
+</data>
+ </layer>
+ <layer id="1" name="Entity" width="19" height="15" visible="0">
+  <data encoding="csv">
+0,11,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,12,0,0,0,13,0,0,0,12,0,0,0,13,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,12,0,13,0,0,0,0,0,0,0,0,0,0,0,0,0,12,0,
+0,0,0,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,0,0,0,0,12,0,0,0,0,0,0,0,0,0,0,0,0,0,
+0,13,0,0,0,0,0,0,0,0,12,0,0,0,0,0,0,0,0,
+0,0,0,0,0,0,0,0,0,0,0,0,0,13,0,0,0,0,0
+</data>
+ </layer>
+</map>

@@ -1,6 +1,8 @@
 package fr.ul.acl.model;
 
 import java.awt.Point;
+import java.awt.geom.Rectangle2D;
+import java.util.List;
 
 public class Block {
 
@@ -10,6 +12,7 @@ public class Block {
 
     private final Type type;
     private final BlockEffects effect;
+    private List<Rectangle2D.Double> collisionShape;
 
     private Block(Type type, Point destination, int damage, Trigger trigger) {
         this.type = type;
@@ -17,6 +20,9 @@ public class Block {
     }
 
     public static final Block EMPTY =
+        new Block(Type.EMPTY, null, 0, null);
+
+    public static final Block GROUND =
         new Block(Type.EMPTY, null, 0, null);
 
     public static Block wall(Trigger t) {
@@ -39,6 +45,12 @@ public class Block {
         return new Block(Type.TRIGGER, null, 0, trigger);
     }
 
+    public static Block wallSpec(List<Rectangle2D.Double> collisionShape) {
+        Block block = new Block(Type.WALL, null, 0, null);
+        block.collisionShape = collisionShape;
+        return block;
+    }
+
     public Type getType() {
         return type;
     }
@@ -53,5 +65,9 @@ public class Block {
 
     public Trigger getTrigger(){
         return effect.trigger();
+    }
+
+    public List<Rectangle2D.Double> getCollisionShape() {
+        return collisionShape;
     }
 }

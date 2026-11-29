@@ -66,7 +66,7 @@ public final class MonsterInitialiser {
                 break;
             }
 
-            if (!m.isIntangible() && !plateau.isFree(next)) {
+            if (!m.isIntangible() && plateau.isFree(next) == 1) {
                 break;
             }
 

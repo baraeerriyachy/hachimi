@@ -19,14 +19,13 @@ public final class GameLevel {
                 LEVELS.add(new GameLevel(
                     "Level " + level + " - " + DIFFICULTIES[difficulty-1],
                     difficulty,
-                    DIFFICULTIES[difficulty-1] + "/level" + level + ".txt"
+                    DIFFICULTIES[difficulty-1] + "/level" + level
                 ));
             }
         }
         for(int i = 0; i < 6; i++){
             LEVELS.get(i).unlock();
         }
-        LEVELS.get(5).setDark();
     }
 
     private final String name;

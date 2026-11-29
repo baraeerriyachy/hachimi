@@ -3,21 +3,26 @@ package fr.ul.acl.utility;
 import fr.ul.acl.model.*;
 import fr.ul.acl.view.VisualEffect;
 
-import java.awt.Point;
-import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStream;
-import java.io.InputStreamReader;
-import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Properties;
-import java.util.regex.Matcher;
-import java.util.regex.Pattern;
+import java.awt.Point;
+import java.awt.geom.Rectangle2D;
+
+import javax.xml.parsers.DocumentBuilderFactory;
+
+import org.w3c.dom.Document;
+import org.w3c.dom.Element;
+import org.w3c.dom.NodeList;
 
 public class MapReader {
+    private static final String MAP_PATH = "/HachimiMap/difficulty/";
+    private record TileInfo(String model, String tileClass, List<Rectangle2D.Double> collisionShape) {}
 
     private final List<Monstre> monstres = new ArrayList<>();
     private List<TimedGroup> timedGroups = new ArrayList<>();
@@ -32,85 +37,316 @@ public class MapReader {
     private Point depart;
     private String difficulte;
 
-    private static final Pattern SYMBOL_PATTERN =
-        Pattern.compile("([A-Z]+)(\\d*)");
+    public MapReader(String nomFichier) throws IOException {
+
+        try (InputStream in = getClass().getResourceAsStream(
+                MAP_PATH + nomFichier + ".tmx")) {
+
+            if (in == null) {
+                throw new IOException("Carte introuvable : " + nomFichier);
+            }
+
+            difficulte = nomFichier.split("/")[0];
+
+            Document document = parseXml(in);
+            Element root = document.getDocumentElement();
+
+            int largeur = Integer.parseInt(root.getAttribute("width"));
+            int hauteur = Integer.parseInt(root.getAttribute("height"));
+
+            plateau = new Plateau(largeur, hauteur);
+
+            Map<Integer, TileInfo> tiles = readTilesets(root, nomFichier);
     
-    private void processModele(
-        String model,
-        String identifiant,
-        int x,
-        int y
+            NodeList children = root.getChildNodes();
+
+            for (int i = 0; i < children.getLength(); i++) {
+
+                if (!(children.item(i) instanceof Element layer)) {
+                    continue;
+                }
+
+                String name = layer.getAttribute("name");
+
+                switch (layer.getTagName()) {
+
+                    case "layer" -> {
+                        Element data = (Element) layer
+                            .getElementsByTagName("data")
+                            .item(0);
+                        
+                        List<Integer> gids = readGids(data);
+
+                        switch (name) {
+                            case "Obstacle" ->
+                                readObstacleLayer(gids, largeur, tiles);
+                            
+                            case "Ground" ->
+                                readGroundLayer(gids, largeur, tiles);
+
+                            case "Animate","Entity" ->
+                                readAnimateLayer(gids, largeur, tiles);
+                        }
+                    }
+
+                    case "objectgroup" -> {
+                        readAnimateIdLayer(layer);
+                    }
+                }
+            }
+
+            if (depart == null) {
+                throw new IOException("Position de départ introuvable.");
+            }
+
+            resolveIdentifiedElements();
+
+            for (Monstre m : monstres) {
+                MonsterInitialiser.initialize(m, plateau);
+            }
+        }
+    }
+
+    private void readGroundLayer(List<Integer> gids, int largeur,
+        Map<Integer, TileInfo> tiles) throws IOException {
+        for (int i = 0; i < gids.size(); i++) {
+
+            int gid = resolveGid(gids.get(i));
+            if (gid == -1) continue;
+
+            int x = i % largeur;
+            int y = i / largeur;
+
+            TileInfo info = tiles.get(gid);
+
+            if (info != null && "edge".equals(info.tileClass())) {
+                continue;
+            }
+
+            processModele("ground", "", x, y);
+        }
+    }
+
+    private void readObstacleLayer(
+    List<Integer> gids,
+    int largeur,
+    Map<Integer, TileInfo> tiles
     ) throws IOException {
 
-        switch (model) {
+        for (int i = 0; i < gids.size(); i++) {
 
-            case "wall":
-                plateau.setBlock(x, y, Block.wall(null));
-                break;
-            
-            case "torch":
-                plateau.addLightSource(x, y);
-                break;
+            int gid = resolveGid(gids.get(i));
+            if (gid == -1) continue;
 
-            case "zombie":
-                monstres.add(Monstre.zombie(
-                    x, y, 
-                    Config.DAMAGE.get("zombie").get(difficulte), 
-                    Config.SPEED.get("zombie").get(difficulte)
-                    ));
-                break;
+            int x = i % largeur;
+            int y = i / largeur;
 
-            case "ghost":
-                monstres.add(Monstre.ghost(
-                    x, y, 
-                    Config.DAMAGE.get("ghost").get(difficulte), 
-                    Config.SPEED.get("ghost").get(difficulte)
-                    ));
-                break;
+            TileInfo info = tiles.get(gid);
 
-            case "trap":
-                plateau.setBlock(x, y, Block.trap(
-                    Config.DAMAGE.get("trap").get(difficulte),
-                    null
-                ));
-                break;
-            case "bear_trap":
-                plateau.setBlock(x, y, Block.trap(
-                    Config.DAMAGE.get("trap").get(difficulte),
-                    new Trigger(VisualEffect.getTexture(model))
-                ));
-                break;
+            List<Rectangle2D.Double> collisionShape =
+                info != null ? info.collisionShape() : null;
 
-            case "treasure":
-                plateau.addTreasure(x, y, Block.trigger(new Trigger(VisualEffect.getTexture("tresor"))));
-                break;
-            
-            case "exit":
-                plateau.setBlock(x, y, Block.exit());
-                break;
-
-            case "hero":
-                if (depart != null) {
-                    throw new IOException(
-                        "Plusieurs positions de départ trouvées."
-                    );
-                }
-                depart = new Point(x, y);
-                break;
-
-            case "lever":
-            case "portal": 
-            case "destination":
-            case "secret_wall":
-            case "timed_trap":
-                registerElement(model, identifiant, x, y);
-                break;
-
-            default:
-                throw new IOException(
-                    "Modèle inconnu pour : " + model
-                );
+            plateau.setBlock(x, y, Block.wallSpec(collisionShape));
         }
+    }
+
+    private void readAnimateIdLayer(Element objectGroup)
+        throws IOException {
+
+        NodeList objects = objectGroup.getElementsByTagName("object");
+
+        for (int i = 0; i < objects.getLength(); i++) {
+
+            Element object = (Element) objects.item(i);
+
+            String id = object.getAttribute("name");
+            String model = object.getAttribute("type").toLowerCase();
+
+            int x = (int) (Double.parseDouble(object.getAttribute("x")) / 30);
+            int y = (int) (Double.parseDouble(object.getAttribute("y")) / 30);
+
+            registerElement(model, id, x, y);
+        }
+    }
+
+    private void readAnimateLayer(List<Integer> gids, int largeur,
+                           Map<Integer, TileInfo> tiles)
+        throws IOException {
+        for (int i = 0; i < gids.size(); i++) {
+            int gid = resolveGid(gids.get(i));
+            if (gid == -1) continue;
+
+            int x = i % largeur;
+            int y = i / largeur;
+
+            TileInfo info = tiles.get(gid);
+            if (info != null) {
+                processModele(info.model(), "", x, y);
+            }
+        }
+    }
+
+    private Map<Integer, TileInfo> readTilesets(Element mapRoot, String nomFichier)
+            throws IOException {
+
+        Map<Integer, TileInfo> tiles = new HashMap<>();
+
+        NodeList tilesetNodes = mapRoot.getElementsByTagName("tileset");
+
+        for (int i = 0; i < tilesetNodes.getLength(); i++) {
+            Element tilesetRef = (Element) tilesetNodes.item(i);
+
+            int firstGid = Integer.parseInt(tilesetRef.getAttribute("firstgid"));
+
+            Element tileset;
+
+            if (tilesetRef.hasAttribute("source")) {
+                String source = tilesetRef.getAttribute("source");
+
+                String path = Path.of(MAP_PATH, nomFichier)
+                        .getParent()
+                        .resolve(source)
+                        .normalize()
+                        .toString()
+                        .replace("\\", "/");
+
+                try (InputStream in = getClass().getResourceAsStream(path)) {
+                    if (in == null) {
+                        throw new IOException("Tileset introuvable : " + path);
+                    }
+
+                    Document doc = parseXml(in);
+                    tileset = doc.getDocumentElement();
+                }
+            } else {
+                tileset = tilesetRef;
+            }
+
+            NodeList tileNodes = tileset.getElementsByTagName("tile");
+
+            for (int j = 0; j < tileNodes.getLength(); j++) {
+                Element tile = (Element) tileNodes.item(j);
+
+                int localId = Integer.parseInt(tile.getAttribute("id"));
+                String model = getTileModel(tile);
+                String tileClass = tile.getAttribute("type");
+
+                
+                List<Rectangle2D.Double> collisionShape = new ArrayList<>();
+
+                NodeList properties = tile.getElementsByTagName("property");
+
+                for (int k = 0; k < properties.getLength(); k++) {
+                    Element property = (Element) properties.item(k);
+
+                    if ("collisionShape".equals(property.getAttribute("name"))) {
+                        NodeList items = property.getElementsByTagName("item");
+
+                        if (items.getLength() % 4 != 0) {
+                            throw new IOException("CollisionShape invalide pour le tile " + localId);
+                        }
+
+                        for (int l = 0; l < items.getLength(); l += 4) {
+                            double x = Double.parseDouble(
+                                ((Element) items.item(l)).getAttribute("value"));
+                            double y = Double.parseDouble(
+                                ((Element) items.item(l + 1)).getAttribute("value"));
+                            double width = Double.parseDouble(
+                                ((Element) items.item(l + 2)).getAttribute("value"));
+                            double height = Double.parseDouble(
+                                ((Element) items.item(l + 3)).getAttribute("value"));
+
+                            collisionShape.add(
+                                new Rectangle2D.Double(x, y, width, height)
+                            );
+                        }
+
+                        break;
+                    }
+                }
+
+                tiles.put(firstGid + localId,
+                    new TileInfo(
+                        model,
+                        tileClass,
+                        collisionShape.isEmpty() ? null : collisionShape
+                    )
+                );
+                
+            }
+        }
+
+        return tiles;
+    }
+
+    private String getTileModel(Element tile) {
+
+        NodeList images = tile.getElementsByTagName("image");
+
+        if (images.getLength() == 0) {
+            return null;
+        }
+
+        Element image = (Element) images.item(0);
+
+        String source = image.getAttribute("source");
+
+        String filename = Path.of(source).getFileName().toString();
+
+        int extension = filename.lastIndexOf('.');
+
+        return extension >= 0
+                ? filename.substring(0, extension)
+                : filename;
+    }
+
+    private Document parseXml(InputStream in) throws IOException {
+        try {
+            DocumentBuilderFactory factory = DocumentBuilderFactory.newInstance();
+
+            factory.setFeature(
+                    "http://apache.org/xml/features/disallow-doctype-decl", true);
+
+            return factory.newDocumentBuilder().parse(in);
+
+        } catch (Exception e) {
+            throw new IOException("Erreur de lecture XML.", e);
+        }
+    }
+
+    private List<Integer> readGids(Element data) throws IOException {
+
+        List<Integer> gids = new ArrayList<>();
+
+        if ("csv".equals(data.getAttribute("encoding"))) {
+
+            String[] values = data.getTextContent().trim().split(",");
+
+            for (String value : values) {
+                gids.add((int) Long.parseLong(value.trim()));
+            }
+
+        } else {
+
+            NodeList tileNodes = data.getElementsByTagName("tile");
+
+            for (int i = 0; i < tileNodes.getLength(); i++) {
+
+                Element tile = (Element) tileNodes.item(i);
+
+                gids.add((int) Long.parseLong(tile.getAttribute("gid")));
+            }
+        }
+
+        return gids;
+    }
+
+    private int resolveGid(int gid) {
+
+        // Remove Tiled flip flags
+        gid &= 0x1FFFFFFF;
+
+        return gid == 0 ? -1 : gid;
     }
 
     private void resolveIdentifiedElements() throws IOException {
@@ -145,8 +381,8 @@ public class MapReader {
                         plateau.setBlock(x, y, Block.trigger(lever));
                     }
 
-                    case "secret_wall" -> {
-                        Mechanism mechanism = new Mechanism(VisualEffect.getTexture(model));
+                    case "door" -> {
+                        Mechanism mechanism = new Mechanism(mechanisms.isEmpty() ? VisualEffect.getTexture(model) : null);
                         mechanisms.add(mechanism);
                         plateau.setBlock(x, y, Block.wall(mechanism));
                     }
@@ -189,106 +425,85 @@ public class MapReader {
         }
     }
 
-    public MapReader(String nomFichier) throws IOException {
+    private void processModele(
+        String model,
+        String identifiant,
+        int x,
+        int y
+    ) throws IOException {
 
-        // Load symbol definitions
-        try (InputStream flux = getClass().getResourceAsStream(
-                "/map/symbols.properties")) {
+        switch (model) {
 
-            if (flux == null) {
-                throw new IOException("Fichier symbols.properties introuvable.");
-            }
+            case "wall":
+                plateau.setBlock(x, y, Block.wall(null));
+                break;
+            
+            case "ground":
+                plateau.setBlock(x, y, Block.GROUND);
+                break;
+            
+            case "torch":
+                plateau.addLightSource(x, y);
+                break;
 
-            symbols.load(new InputStreamReader(flux, StandardCharsets.UTF_8));
-        }
+            case "zombie":
+                monstres.add(Monstre.zombie(
+                    x, y, 
+                    Config.DAMAGE.get("zombie").get(difficulte), 
+                    Config.SPEED.get("zombie").get(difficulte)
+                    ));
+                break;
 
-        // Load map
-        InputStream flux = getClass().getResourceAsStream(
-            "/map/" + nomFichier
-        );
+            case "ghost":
+                monstres.add(Monstre.ghost(
+                    x, y, 
+                    Config.DAMAGE.get("ghost").get(difficulte), 
+                    Config.SPEED.get("ghost").get(difficulte)
+                    ));
+                break;
 
-        if (flux == null) {
-            throw new IOException("Carte introuvable : " + nomFichier);
-        }
+            case "trap":
+                plateau.setBlock(x, y, Block.trap(
+                    Config.DAMAGE.get("trap").get(difficulte),
+                    null
+                ));
+                break;
+            case "bear_trap":
+                plateau.setBlock(x, y, Block.trap(
+                    Config.DAMAGE.get("trap").get(difficulte),
+                    new Trigger(VisualEffect.getTexture(model))
+                ));
+                break;
 
-        difficulte = nomFichier.split("/")[0];
+            case "tresor":
+                plateau.addTreasure(x, y, Block.trigger(new Trigger(VisualEffect.getTexture("tresor"))));
+                break;
+            
+            case "exit":
+                plateau.setBlock(x, y, Block.exit());
+                break;
 
-        try (BufferedReader lecteur = new BufferedReader(
-                new InputStreamReader(flux, StandardCharsets.UTF_8))) {
-
-            List<String[]> lignes = new ArrayList<>();
-            String ligne;
-
-            while ((ligne = lecteur.readLine()) != null) {
-                if (ligne.isBlank()) {
-                    continue;
-                }
-
-                lignes.add(ligne.trim().split("\\s+"));
-            }
-
-            if (lignes.isEmpty()) {
-                throw new IOException("La carte est vide.");
-            }
-
-            int hauteur = lignes.size();
-            int largeur = lignes.get(0).length;
-
-            plateau = new Plateau(largeur, hauteur);
-
-            for (int y = 0; y < hauteur; y++) {
-
-                String[] cases = lignes.get(y);
-
-                if (cases.length != largeur) {
+            case "hero":
+                if (depart != null) {
                     throw new IOException(
-                        "Les lignes de la carte doivent avoir le même nombre de cases : " + y
+                        "Plusieurs positions de départ trouvées."
                     );
                 }
+                depart = new Point(x, y);
+                break;
 
-                for (int x = 0; x < largeur; x++) {
+            case "lever":
+            case "portal": 
+            case "destination":
+            case "door":
+            case "timed_trap":
+                registerElement(model, identifiant, x, y);
+                break;
 
-                    String symbole = cases[x];
-
-                    if (symbole.equals("__")) {
-                        continue;
-                    }
-
-                    Matcher matcher = SYMBOL_PATTERN.matcher(symbole);
-
-                    if (!matcher.matches()) {
-                        throw new IOException("Symbole invalide : " + symbole);
-                    }
-
-                    String acronyme = matcher.group(1);
-                    String identifiant = matcher.group(2);
-
-                    String model = symbols.getProperty(acronyme);
-
-                    if (model == null) {
-                        throw new IOException(
-                            "Aucun modèle défini pour : " + acronyme
-                        );
-                    }
-
-                    processModele(
-                        model,
-                        identifiant,
-                        x,
-                        y
-                    );
-                }
-            }
-
-            if (depart == null) {
-                throw new IOException("Position de départ introuvable.");
-            }
-
-            resolveIdentifiedElements();
-
-            for (Monstre m : monstres) {
-                MonsterInitialiser.initialize(m, plateau);
-            }
+            default:
+                throw new IOException(
+                    "Modèle inconnu pour : " + model
+                );
         }
     }
 
