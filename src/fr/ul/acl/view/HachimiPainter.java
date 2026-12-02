@@ -451,7 +451,7 @@ public class HachimiPainter implements GamePainter {
 
         g2.drawString(text, textX, textY);
 
-
+    }
 
 private void drawTimer(Graphics2D g2) {
 
@@ -491,5 +491,5 @@ private void drawTimer(Graphics2D g2) {
     g2.drawString(text, x + padding, baseline);
 }
 
-    }
+    
 }
