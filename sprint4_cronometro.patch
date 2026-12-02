@@ -1,0 +1,23 @@
+--- a/src/fr/ul/acl/view/GameOverScreen.java
++++ b/src/fr/ul/acl/view/GameOverScreen.java
+@@ -6,7 +6,7 @@
+ import fr.ul.acl.model.HachimiGame;
+ 
+ public class GameOverScreen extends JPanel {
+-    private static final int TIME_LIMIT = 120;
++    static final int TIME_LIMIT = 120;
+     private static final int HP_LIMIT = 60;
+ 
+     private static final Dimension BUTTON_SIZE =
+--- a/src/fr/ul/acl/view/HachimiPainter.java
++++ b/src/fr/ul/acl/view/HachimiPainter.java
+@@ -130,6 +130,7 @@
+ 
+         // HUD (screen coordinates)
+         drawHealthBar(screen, game.getHero());
++        drawTimer(screen);
+         drawMessage(screen);
+ 
+         screen.dispose();
+@@ -407,6 +408,45 @@
+     }
