@@ -59,4 +59,14 @@ mvn clean compile
 mvn exec:java
 ```
 
+### 02/12/2026 
+#####   João PAULINO ######
+### Sprint 4 – Ajout d'un chronomètre dans l'interface du jeu
 
+Dans le cadre de l'amélioration de l'interface graphique du jeu Hachimi, un chronomètre a été ajouté en haut à droite de l'écran afin d'afficher le temps écoulé et l'objectif de temps fixé à 2 minutes.
+
+Cette fonctionnalité réutilise le système de gestion du temps déjà présent dans le projet, sans modifier la logique du jeu. L'affichage change de couleur lorsque le joueur approche ou dépasse le temps de référence.
+
+Des tests manuels ont été effectués pour vérifier le bon fonctionnement du chronomètre lors de la mise en pause, de la reprise et du redémarrage d'un niveau. Les trois tests ont été validés avec succès.
+
+Enfin, l'exécution de `mvn clean test` a confirmé la réussite des **118 tests unitaires**, sans échec ni erreur.
