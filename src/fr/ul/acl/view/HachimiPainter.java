@@ -130,6 +130,7 @@ public class HachimiPainter implements GamePainter {
 
         // HUD (screen coordinates)
         drawHealthBar(screen, game.getHero());
+        drawTimer(screen);
         drawMessage(screen);
 
         screen.dispose();
