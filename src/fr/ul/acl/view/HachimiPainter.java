@@ -450,5 +450,46 @@ public class HachimiPainter implements GamePainter {
             + fm.getAscent();
 
         g2.drawString(text, textX, textY);
+
+
+
+private void drawTimer(Graphics2D g2) {
+
+    long elapsed = game.getElapsedTime();
+    long limit = GameOverScreen.TIME_LIMIT;
+
+    String text = String.format(
+        "TIME %02d:%02d / %02d:%02d",
+        elapsed / 60, elapsed % 60,
+        limit / 60, limit % 60
+    );
+
+    g2.setFont(new Font("SansSerif", Font.BOLD, 17));
+    FontMetrics metrics = g2.getFontMetrics();
+
+    int padding = 14;
+    int width = metrics.stringWidth(text) + 2 * padding;
+    int height = 36;
+    int x = screenWidth - width - 16;
+    int y = 16;
+
+    g2.setColor(new Color(0, 0, 0, 175));
+    g2.fillRoundRect(x, y, width, height, 12, 12);
+
+    if (elapsed > limit) {
+        g2.setColor(new Color(255, 100, 100));
+    } else if (limit - elapsed <= 30) {
+        g2.setColor(new Color(255, 200, 70));
+    } else {
+        g2.setColor(Color.WHITE);
+    }
+
+    int baseline = y
+        + (height - metrics.getHeight()) / 2
+        + metrics.getAscent();
+
+    g2.drawString(text, x + padding, baseline);
+}
+
     }
 }
