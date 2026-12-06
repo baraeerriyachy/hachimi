@@ -1,4 +1,4 @@
-# Pacman - 2A ISN ACL
+# Hachimi - 2A ISN ACL
 
 Projet réalisé dans le cadre du module **Analyse et Conception de Logiciels** à l'INP Lorraine - ENSEM. 
 
