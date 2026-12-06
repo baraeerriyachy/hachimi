@@ -140,4 +140,69 @@ void boundaryDepartAuCoinInferieurDroit()
 }
 
 
+
+@Test
+void crosscheckPlateauAvecCarteDeReference()
+        throws Exception {
+
+    String[][] reference = {
+        {"HR", "__", "WL", "__"},
+        {"__", "EX", "__", "WL"},
+        {"WL", "__", "__", "__"}
+    };
+
+    StringBuilder contenu = new StringBuilder();
+
+    for (String[] ligne : reference) {
+        contenu.append(String.join(" ", ligne));
+        contenu.append("\n");
+    }
+
+    String file = maps.create(
+            "easy", contenu.toString()
+    );
+
+    MapReader reader = new MapReader(file);
+    Plateau plateau = reader.getPlateau();
+
+    assertEquals(reference[0].length,
+            plateau.getLargeur());
+
+    assertEquals(reference.length,
+            plateau.getHauteur());
+
+    assertEquals(new Point(0, 0),
+            reader.getDepart());
+
+    for (int y = 0; y < reference.length; y++) {
+        for (int x = 0;
+             x < reference[y].length; x++) {
+
+            String symbole = reference[y][x];
+
+            if (symbole.equals("HR")) {
+                assertEquals(new Point(x, y),
+                        reader.getDepart());
+                continue;
+            }
+
+            Block.Type attendu = switch (symbole) {
+                case "WL" -> Block.Type.WALL;
+                case "EX" -> Block.Type.EXIT;
+                case "__" -> Block.Type.EMPTY;
+                default -> throw new AssertionError(
+                        "Symbole inattendu : " + symbole);
+            };
+
+            assertEquals(
+                    attendu,
+                    plateau.getBlockType(x, y),
+                    "Erreur a la position (" +
+                    x + ", " + y + ")"
+            );
+        }
+    }
+}
+
+
 }
