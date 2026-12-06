@@ -15,14 +15,33 @@ class MapReaderTest {
 
     @AfterEach void clean() throws IOException { maps.clean(); }
 
-    @Test void lectureDUneCarteReelle() throws Exception {
-        MapReader reader = new MapReader("easy/level1.txt");
-        Plateau p = reader.getPlateau();
-        assertNotNull(reader.getDepart());
-        assertTrue(p.getLargeur() > 0);
-        assertTrue(p.getHauteur() > 0);
-        assertEquals(Block.Type.WALL, p.getBlockType(2, 0));
-    }
+
+
+   
+    @Test
+void lectureDUneCarteReelle() throws Exception {
+
+    MapReader reader = new MapReader("island/level1");
+
+    Plateau plateau = reader.getPlateau();
+    Point depart = reader.getDepart();
+
+    // Right : le fichier TMX est correctement charge
+    assertNotNull(plateau);
+    assertNotNull(depart);
+
+    // Boundary : dimensions valides
+    assertTrue(plateau.getLargeur() > 0);
+    assertTrue(plateau.getHauteur() > 0);
+
+    // La position de depart appartient au plateau
+    assertTrue(
+        plateau.isInsideMap(
+            new fr.ul.acl.model.Position(depart.x, depart.y)
+        ),
+        "La position de depart doit appartenir a la carte"
+    );
+}
 
     @Test void formatCarteSimpleEtCoordonnees() throws Exception {
         String file = maps.create("easy", "HR __ WL\n__ EX __\n");
