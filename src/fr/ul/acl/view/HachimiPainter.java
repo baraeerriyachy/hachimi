@@ -132,7 +132,7 @@ public class HachimiPainter implements GamePainter {
         world.dispose();
 
         // Darkness overlay
-        if (game.getLevel().isDark()) {
+        if (game.isDark()) {
             drawDarkness(
                 screen,
                 im.getWidth(),
@@ -217,7 +217,6 @@ public class HachimiPainter implements GamePainter {
 
         // Erase darkness around torches
         for (Point source : game.getPlateau().getLightSources()) {
-            drawBlock(g2, images.get("torch"), source.x, source.y);
             removeDarkness(dark, source.x, source.y, LIGHT_RADIUS);
         }
 
@@ -346,6 +345,7 @@ public class HachimiPainter implements GamePainter {
 
             for (int x = 0; x < p.getLargeur(); x++) {
 
+
                 String image = switch (p.getBlockType(x, y)) {
                     case TRAP -> "trap";
                     case PORTAL -> "portal";
@@ -376,6 +376,11 @@ public class HachimiPainter implements GamePainter {
                 else
                     drawBlock(crayon, images.get(image), x, y);
             }
+        }
+
+        // Draw torches
+        for (Point source : p.getLightSources()) {
+            drawBlock(crayon, images.get("torch"), source.x, source.y);
         }
     }
 

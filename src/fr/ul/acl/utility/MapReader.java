@@ -36,6 +36,7 @@ public class MapReader {
     private Plateau plateau;
     private Point depart;
     private String difficulte;
+    private boolean darkness;
 
     public MapReader(String nomFichier) throws IOException {
 
@@ -53,6 +54,7 @@ public class MapReader {
 
             int largeur = Integer.parseInt(root.getAttribute("width"));
             int hauteur = Integer.parseInt(root.getAttribute("height"));
+            darkness = "darkness".equals(root.getAttribute("class"));
 
             plateau = new Plateau(largeur, hauteur);
 
@@ -478,6 +480,10 @@ public class MapReader {
             case "tresor":
                 plateau.addTreasure(x, y, Block.trigger(new Trigger(VisualEffect.getTexture("tresor"))));
                 break;
+
+            case "landmine":
+                plateau.setBlock(x, y, Block.trap(50, new Trigger(VisualEffect.getTexture("landmine"))));
+                break;
             
             case "exit":
                 plateau.setBlock(x, y, Block.exit());
@@ -532,5 +538,9 @@ public class MapReader {
 
     public List<TimedGroup> gettimedGroups(){
         return timedGroups;
+    }
+
+    public boolean getDarkness() {
+        return darkness;
     }
 }

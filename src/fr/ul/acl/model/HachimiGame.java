@@ -17,6 +17,7 @@ public class HachimiGame implements Game {
 	private boolean won;
     private final GameLevel level;
     private List<Monstre> monstres;
+    private boolean darkness;
 	private List<TimedGroup> timedGroups;
 	
 	private BlockEffects effects;
@@ -194,6 +195,7 @@ public class HachimiGame implements Game {
 
 		monstres = lecteur.getMonstres();
 		timedGroups = lecteur.gettimedGroups();
+		darkness = lecteur.getDarkness();
 
 	    won = false;
 		stopped = false;
@@ -204,6 +206,10 @@ public class HachimiGame implements Game {
 	public long getElapsedTime() {
 		return clock.getTime() / 1_000_000_000L;
 	}
+
+    public boolean isDark() {
+        return darkness;
+    }
 }
 
 

@@ -18,6 +18,19 @@
         {
             "color": "#ffa0a0a4",
             "drawFill": true,
+            "id": 7,
+            "members": [
+            ],
+            "name": "darkness",
+            "type": "class",
+            "useAs": [
+                "property",
+                "map"
+            ]
+        },
+        {
+            "color": "#ffa0a0a4",
+            "drawFill": true,
             "id": 1,
             "members": [
             ],
