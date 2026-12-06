@@ -298,4 +298,36 @@ void rightInteractionCaseVideSansEffet() {
     assertFalse(plateau.isInteracable());
 }
 
+
+@Test
+void boundaryPlateauDeTailleMinimale() {
+
+    Plateau plateau = new Plateau(1, 1);
+
+    assertEquals(1, plateau.getLargeur());
+    assertEquals(1, plateau.getHauteur());
+
+    assertTrue(
+        plateau.isInsideMap(new Position(0, 0))
+    );
+
+    assertFalse(
+        plateau.isInsideMap(new Position(1, 0))
+    );
+
+    assertFalse(
+        plateau.isInsideMap(new Position(0, 1))
+    );
+
+    assertTrue(
+        plateau.isFree(new Position(0, 0))
+    );
+
+    plateau.setBlock(0, 0, Block.wall(null));
+
+    assertFalse(
+        plateau.isFree(new Position(0, 0))
+    );
+}
+
 }
