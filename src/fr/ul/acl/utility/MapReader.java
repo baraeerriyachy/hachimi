@@ -21,7 +21,7 @@ import org.w3c.dom.Element;
 import org.w3c.dom.NodeList;
 
 public class MapReader {
-    private static final String MAP_PATH = "/HachimiMap/difficulty/";
+    private static final String MAP_PATH = "/HachimiMap/world/";
     private record TileInfo(String model, String tileClass, List<Rectangle2D.Double> collisionShape) {}
 
     private final List<Monstre> monstres = new ArrayList<>();

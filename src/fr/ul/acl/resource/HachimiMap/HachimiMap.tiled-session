@@ -1,12 +1,14 @@
 {
-    "activeFile": "difficulty/moderate/level3.tmx",
+    "activeFile": "world/dungeon/level2.tmx",
     "expandedProjectPaths": [
-        "input",
-        "difficulty/easy",
         "difficulty/moderate",
         "difficulty",
-        "difficulty/template",
+        "world",
+        "difficulty/easy",
         ".",
+        "world/island",
+        "input",
+        "difficulty/template",
         "tsx"
     ],
     "fileStates": {
@@ -60,8 +62,8 @@
             "scale": 1.5,
             "selectedLayer": 4,
             "viewCenter": {
-                "x": -13.666666666666686,
-                "y": 122.33333333333331
+                "x": -5.333333333333332,
+                "y": 363.66666666666663
             }
         },
         "C:/Users/Alson Luk Jiu Qi/Downloads/assets/dungeon/Tiled_files/Dungeon1.tmx#Objects": {
@@ -127,8 +129,8 @@
             "scale": 1.672,
             "selectedLayer": 3,
             "viewCenter": {
-                "x": 292.7631578947369,
-                "y": 226.37559808612443
+                "x": 248.50478468899524,
+                "y": 189.29425837320574
             }
         },
         "difficulty/template.tmx": {
@@ -214,6 +216,38 @@
         "tsx/tree.tsx": {
             "dynamicWrapping": true,
             "scaleInDock": 1
+        },
+        "world/dungeon/level2.tmx": {
+            "scale": 1.7986666666666666,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 299.9444032616753,
+                "y": 224.88880652335067
+            }
+        },
+        "world/island/level1.tmx": {
+            "scale": 2.4527272727272726,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 210.17420311341738,
+                "y": 164.9184581171238
+            }
+        },
+        "world/island/level2.tmx": {
+            "scale": 2.248333333333333,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 210.15567086730914,
+                "y": 179.91104521868053
+            }
+        },
+        "world/island/level3.tmx": {
+            "scale": 1.7986666666666666,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": 325.5189028910304,
+                "y": 224.88880652335064
+            }
         }
     },
     "last.externalTilesetPath": "C:/Users/Alson Luk Jiu Qi/Downloads/assets",
@@ -225,23 +259,25 @@
     "map.tileWidth": 30,
     "map.width": 2,
     "openFiles": [
-        "difficulty/moderate/level3.tmx"
+        "C:/Users/Alson Luk Jiu Qi/Downloads/assets/dungeon/Tiled_files/Dungeon1.tmx",
+        "world/island/level3.tmx",
+        "world/dungeon/level2.tmx"
     ],
     "project": "HachimiMap.tiled-project",
     "property.type": "list",
     "recentFiles": [
-        "tsx/dungeon_walls_floor.tsx",
+        "C:/Users/Alson Luk Jiu Qi/Downloads/assets/dungeon/Tiled_files/Dungeon1.tmx",
+        "world/island/level3.tmx",
+        "world/dungeon/level2.tmx",
+        "world/island/level2.tmx",
+        "world/island/level1.tmx",
         "difficulty/moderate/level3.tmx",
+        "tsx/dungeon_walls_floor.tsx",
         "difficulty/moderate/level2.tmx",
         "difficulty/easy/level3.tmx",
         "C:/Users/Alson Luk Jiu Qi/Downloads/assets/door.tmx",
         "C:/Users/Alson Luk Jiu Qi/Downloads/assets/doors_lever_chest_animation.tsx",
-        "C:/Users/Alson Luk Jiu Qi/Downloads/assets/dungeon/Tiled_files/Dungeon1.tmx",
-        "input/doors_lever_chest_animation.tsx",
-        "tsx/coast.tsx",
-        "tsx/spike.tsx",
-        "tsx/door.tsx",
-        "tsx/doors_lever_chest_animation.tsx"
+        "input/doors_lever_chest_animation.tsx"
     ],
     "resizeMap.removeObjects": false,
     "tileset.lastUsedFormat": "tsx",

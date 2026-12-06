@@ -88,9 +88,9 @@ public class HachimiPainter implements GamePainter {
 		screenWidth = Math.min(mapWidth, MAX_WIDTH);
 		screenHeight = Math.min(mapHeight, MAX_HEIGHT);
 
-        loadImage("map", "HachimiMap/difficulty/" + game.getLevel().getMapFile() + ".png");
+        loadImage("map", "HachimiMap/world/" + game.getLevel().getMapFile() + ".png");
         try {
-            loadImage("edge", "HachimiMap/difficulty/" + game.getLevel().getMapFile() + "front.png");
+            loadImage("edge", "HachimiMap/world/" + game.getLevel().getMapFile() + "front.png");
         }
         catch (Exception e) {
             images.remove("edge");
