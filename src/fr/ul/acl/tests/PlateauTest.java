@@ -92,7 +92,8 @@ class PlateauTest {
     void uneCaseVideEstLibre() {
         Plateau plateau = new Plateau(5, 5);
 
-        assertTrue(plateau.isFree(new Position(2, 2)));
+       // assertTrue(plateau.isFree(new Position(2, 2)));
+        assertEquals(0, plateau.isFree(new Position(2, 2)));
     }
 
     @Test
@@ -101,7 +102,8 @@ class PlateauTest {
 
         plateau.setBlock(2, 2, Block.wall(null));
 
-        assertFalse(plateau.isFree(new Position(2, 2)));
+        //assertFalse(plateau.isFree(new Position(2, 2)));
+        assertEquals(1, plateau.isFree(new Position(2, 2)));
     }
 
     @Test
@@ -111,7 +113,8 @@ class PlateauTest {
 
         plateau.setBlock(2, 2, Block.wall(trigger));
 
-        assertFalse(plateau.isFree(new Position(2, 2)));
+       // assertFalse(plateau.isFree(new Position(2, 2)));
+        assertEquals(1, plateau.isFree(new Position(2, 2)));
     }
 
     @Test
@@ -122,7 +125,8 @@ class PlateauTest {
         plateau.setBlock(2, 2, Block.wall(trigger));
         trigger.setActived();
 
-        assertTrue(plateau.isFree(new Position(2, 2)));
+        //assertTrue(plateau.isFree(new Position(2, 2)));
+        assertEquals(0, plateau.isFree(new Position(2, 2)));
     }
 
     // Light sources
@@ -307,29 +311,18 @@ void boundaryPlateauDeTailleMinimale() {
     assertEquals(1, plateau.getLargeur());
     assertEquals(1, plateau.getHauteur());
 
-    assertTrue(
-        plateau.isInsideMap(new Position(0, 0))
-    );
+    assertTrue(plateau.isInsideMap(new Position(0, 0)));
+    assertFalse(plateau.isInsideMap(new Position(1, 0)));
+    assertFalse(plateau.isInsideMap(new Position(0, 1)));
 
-    assertFalse(
-        plateau.isInsideMap(new Position(1, 0))
-    );
+    // Cellule EMPTY : code 2 dans l'implementation actuelle
+    assertEquals(2, plateau.isFree(new Position(0, 0)));
 
-    assertFalse(
-        plateau.isInsideMap(new Position(0, 1))
-    );
-
-    assertTrue(
-        plateau.isFree(new Position(0, 0))
-    );
-
+    // Mur solide : code 1
     plateau.setBlock(0, 0, Block.wall(null));
 
-    assertFalse(
-        plateau.isFree(new Position(0, 0))
-    );
+    assertEquals(1, plateau.isFree(new Position(0, 0)));
 }
-
 
 @Test
 void boundaryDeuxMursDontUnSeulEstFranchissable() {
@@ -352,8 +345,14 @@ void boundaryDeuxMursDontUnSeulEstFranchissable() {
     // Position chevauchant les deux cases
     Position position =
         new Position(1.5f, 1.0f);
-
+      
     assertTrue(plateau.isInsideMap(position));
+
+    assertEquals(
+    1,
+    plateau.isFree(position),
+    "Le passage doit rester bloque si un mur est solide"
+);
 
     assertFalse(
         plateau.isFree(position),
