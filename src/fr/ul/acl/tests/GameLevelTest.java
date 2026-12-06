@@ -192,25 +192,34 @@ class GameLevelTest {
     // REGRESSION - Cartes disponibles dans le projet
     // ==================================================
 
-    @Test
-    void regressionToutesLesCartesAnnonceesExistent()
-            throws java.io.IOException {
 
-        java.util.List<GameLevel> niveaux =
-                GameLevel.getAvailableLevels();
+@Test
+void regressionToutesLesCartesAnnonceesExistent()
+        throws java.io.IOException {
 
-        assertFalse(niveaux.isEmpty());
+    java.util.List<GameLevel> niveaux =
+            GameLevel.getAvailableLevels();
 
-        for (GameLevel level : niveaux) {
-            String chemin = "/map/" + level.getMapFile();
+    assertFalse(
+        niveaux.isEmpty(),
+        "Aucun niveau disponible dans le projet"
+    );
 
-            try (java.io.InputStream fichier =
-                    GameLevelTest.class.getResourceAsStream(chemin)) {
+    for (GameLevel level : niveaux) {
 
-                assertNotNull(fichier,
-                        "Carte introuvable : " + chemin);
-            }
+        String chemin = "/HachimiMap/world/"
+                + level.getMapFile()
+                + ".tmx";
+
+        try (java.io.InputStream fichier =
+                GameLevelTest.class.getResourceAsStream(chemin)) {
+
+            assertNotNull(
+                fichier,
+                "Carte introuvable : " + chemin
+            );
         }
     }
+}
 
 }
