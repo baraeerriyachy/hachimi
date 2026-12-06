@@ -86,4 +86,29 @@ class MapReaderTest {
         String file = maps.create("easy", "HR LV\n__ EX\n");
         assertThrows(IOException.class, () -> new MapReader(file));
     }
+
+
+@Test
+void rightChargementDesNouveauxNiveauxDifficiles()
+        throws Exception {
+
+    for (int numero = 1; numero <= 3; numero++) {
+
+        String fichier = "difficult/level"
+                + numero + ".txt";
+
+        MapReader reader = new MapReader(fichier);
+        Plateau plateau = reader.getPlateau();
+
+        assertNotNull(reader.getDepart(),
+                "Depart absent : " + fichier);
+
+        assertTrue(plateau.getLargeur() > 0,
+                "Largeur invalide : " + fichier);
+
+        assertTrue(plateau.getHauteur() > 0,
+                "Hauteur invalide : " + fichier);
+    }
+}
+
 }
