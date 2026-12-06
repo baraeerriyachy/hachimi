@@ -63,7 +63,7 @@ mvn exec:java
 #####   João PAULINO ######
 ### Sprint 4 – Ajout d'un chronomètre dans l'interface du jeu
 
-Dans le cadre de l'amélioration de l'interface graphique du jeu Hachimi, un chronomètre a été ajouté en haut à droite de l'écran afin d'afficher le temps écoulé et l'objectif de temps fixé à 2 minutes.
+J'ai  ajouté le chronomètre en haut à droite de l'écran afin d'afficher le temps écoulé et l'objectif de temps fixé à 2 minutes.
 
 Cette fonctionnalité réutilise le système de gestion du temps déjà présent dans le projet, sans modifier la logique du jeu. L'affichage change de couleur lorsque le joueur approche ou dépasse le temps de référence.
 
