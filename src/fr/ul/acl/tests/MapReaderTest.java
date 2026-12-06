@@ -199,11 +199,26 @@ void plusieursDepartsSontRefuses() throws Exception {
     );
 }
 
-    @Test void departManquantEstRefuse() throws Exception {
-        String file = maps.create("easy", "__ __\n__ EX\n");
-        assertThrows(IOException.class, () -> new MapReader(file));
-    }
+   @Test
+void departManquantEstRefuse() throws Exception {
 
+    String[][] reference = {
+        {"__", "__"},
+        {"__", "EX"}
+    };
+
+    String fichier = creerCarteTmx(reference);
+
+    IOException exception = assertThrows(
+        IOException.class,
+        () -> new MapReader(fichier)
+    );
+
+    assertTrue(
+        exception.getMessage().contains("Position de"),
+        "Le lecteur doit signaler l'absence de position de depart"
+    );
+}
     @Test void identifiantRequisPourLevier() throws Exception {
         String file = maps.create("easy", "HR LV\n__ EX\n");
         assertThrows(IOException.class, () -> new MapReader(file));
