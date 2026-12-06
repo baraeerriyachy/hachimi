@@ -111,4 +111,33 @@ void rightChargementDesNouveauxNiveauxDifficiles()
     }
 }
 
+
+
+@Test
+void boundaryDepartAuCoinInferieurDroit()
+        throws Exception {
+
+    String file = maps.create(
+            "easy",
+            "__ __ EX\n" +
+            "__ WL HR\n"
+    );
+
+    MapReader reader = new MapReader(file);
+    Plateau plateau = reader.getPlateau();
+
+    assertEquals(3, plateau.getLargeur());
+    assertEquals(2, plateau.getHauteur());
+
+    assertEquals(new Point(2, 1),
+            reader.getDepart());
+
+    assertEquals(Block.Type.EXIT,
+            plateau.getBlockType(2, 0));
+
+    assertEquals(Block.Type.WALL,
+            plateau.getBlockType(1, 1));
+}
+
+
 }
