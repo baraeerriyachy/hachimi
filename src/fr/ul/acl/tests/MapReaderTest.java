@@ -178,10 +178,26 @@ void lignesVidesDansLeCsvTmxSontIgnorees() throws Exception {
         assertThrows(IOException.class, () -> new MapReader(file));
     }
 
-    @Test void plusieursDepartsSontRefuses() throws Exception {
-        String file = maps.create("easy", "HR HR\n__ EX\n");
-        assertThrows(IOException.class, () -> new MapReader(file));
-    }
+  @Test
+void plusieursDepartsSontRefuses() throws Exception {
+
+    String[][] reference = {
+        {"HR", "HR"},
+        {"__", "EX"}
+    };
+
+    String fichier = creerCarteTmx(reference);
+
+    IOException exception = assertThrows(
+        IOException.class,
+        () -> new MapReader(fichier)
+    );
+
+    assertTrue(
+        exception.getMessage().contains("Plusieurs positions"),
+        "Le lecteur doit refuser plusieurs positions de depart"
+    );
+}
 
     @Test void departManquantEstRefuse() throws Exception {
         String file = maps.create("easy", "__ __\n__ EX\n");
