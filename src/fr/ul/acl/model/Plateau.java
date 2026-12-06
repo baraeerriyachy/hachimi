@@ -58,9 +58,9 @@ public class Plateau {
                 if (grid[x][y].getType() == Block.Type.WALL)
                 {
                     Trigger t = grid[x][y].getTrigger();
-                    if(t == null)  
+                    if(t == null || !t.isActivated())  
                         return false;
-                    return t.isActivated();
+                   // return t.isActivated();
                 }
             }
         }
