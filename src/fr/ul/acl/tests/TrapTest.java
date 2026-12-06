@@ -12,6 +12,64 @@ class TrapTest {
     private final TestMapSupport maps = new TestMapSupport();
     private static final float EPS = 0.0001f;
 
+
+private String cartePiegeTmx() throws Exception {
+
+    String xml = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <map version="1.10"
+             tiledversion="1.12.2"
+             orientation="orthogonal"
+             renderorder="right-down"
+             width="4"
+             height="3"
+             tilewidth="30"
+             tileheight="30"
+             infinite="0">
+
+            <tileset firstgid="1"
+                     source="../../tsx/grass.tsx"/>
+
+            <tileset firstgid="528"
+                     source="../../tsx/animate.tsx"/>
+
+            <tileset firstgid="538"
+                     source="../../tsx/entity.tsx"/>
+
+            <layer id="1" name="Ground"
+                   width="4" height="3">
+                <data encoding="csv">
+                    37,37,37,37,
+                    37,37,37,37,
+                    37,37,37,37
+                </data>
+            </layer>
+
+            <layer id="2" name="Animate"
+                   width="4" height="3">
+                <data encoding="csv">
+                    0,0,0,0,
+                    0,0,536,0,
+                    0,537,0,0
+                </data>
+            </layer>
+
+            <layer id="3" name="Entity"
+                   width="4" height="3">
+                <data encoding="csv">
+                    0,0,0,0,
+                    0,538,0,0,
+                    0,0,0,0
+                </data>
+            </layer>
+
+        </map>
+        """;
+
+    return maps.createTmx("island", xml);
+}
+
+
     @AfterEach void clean() throws IOException { maps.clean(); }
 
     @Test void piegeContientLaValeurDesDegats() {
