@@ -100,10 +100,58 @@ void donneesDuPlateauNonTransposees() throws Exception {
     );
 }
 
-    @Test void lignesVidesIgnorees() throws Exception {
-        String file = maps.create("easy", "\nHR EX\n\n__ __\n");
-        assertEquals(2, new MapReader(file).getPlateau().getHauteur());
-    }
+   @Test
+void lignesVidesDansLeCsvTmxSontIgnorees() throws Exception {
+
+    String xml = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <map version="1.10"
+             tiledversion="1.12.2"
+             orientation="orthogonal"
+             width="2"
+             height="2"
+             tilewidth="30"
+             tileheight="30"
+             infinite="0">
+
+            <tileset firstgid="1"
+                     source="../../tsx/grass.tsx"/>
+
+            <tileset firstgid="538"
+                     source="../../tsx/entity.tsx"/>
+
+            <layer name="Ground" width="2" height="2">
+                <data encoding="csv">
+
+                    37, 37,
+
+                    37, 37
+
+                </data>
+            </layer>
+
+            <layer name="Entity" width="2" height="2">
+                <data encoding="csv">
+
+                    538, 0,
+
+                    0, 0
+
+                </data>
+            </layer>
+
+        </map>
+        """;
+
+    String fichier = maps.createTmx("island", xml);
+
+    MapReader reader = new MapReader(fichier);
+    Plateau plateau = reader.getPlateau();
+
+    assertEquals(2, plateau.getLargeur());
+    assertEquals(2, plateau.getHauteur());
+    assertEquals(new Point(0, 0), reader.getDepart());
+}
 
     @Test void fichierInexistantDeclencheIOException() {
         assertThrows(IOException.class,
