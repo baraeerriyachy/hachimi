@@ -108,16 +108,23 @@ void lectureDUneCarteReelle() throws Exception {
 
 
 @Test
-void rightChargementDesNouveauxNiveauxDifficiles()
-        throws Exception {
+void rightChargementDesCartesTmxExistantes() throws Exception {
 
-    for (int numero = 1; numero <= 3; numero++) {
+    String[] cartes = {
+        "island/level1",
+        "island/level2",
+        "island/level3",
+        "dungeon/level2",
+        "dungeon/level3"
+    };
 
-        String fichier = "difficult/level"
-                + numero + ".txt";
+    for (String fichier : cartes) {
 
         MapReader reader = new MapReader(fichier);
         Plateau plateau = reader.getPlateau();
+
+        assertNotNull(plateau,
+                "Plateau absent : " + fichier);
 
         assertNotNull(reader.getDepart(),
                 "Depart absent : " + fichier);
@@ -131,31 +138,36 @@ void rightChargementDesNouveauxNiveauxDifficiles()
 }
 
 
-
 @Test
-void boundaryDepartAuCoinInferieurDroit()
-        throws Exception {
+void boundaryDepartAuCoinInferieurDroit() throws Exception {
 
-    String file = maps.create(
-            "easy",
-            "__ __ EX\n" +
-            "__ WL HR\n"
-    );
+    String[][] reference = {
+        {"__", "__", "EX"},
+        {"__", "WL", "HR"}
+    };
 
-    MapReader reader = new MapReader(file);
+    String fichier = creerCarteTmx(reference);
+
+    MapReader reader = new MapReader(fichier);
     Plateau plateau = reader.getPlateau();
 
     assertEquals(3, plateau.getLargeur());
     assertEquals(2, plateau.getHauteur());
 
-    assertEquals(new Point(2, 1),
-            reader.getDepart());
+    assertEquals(
+        new Point(2, 1),
+        reader.getDepart()
+    );
 
-    assertEquals(Block.Type.EXIT,
-            plateau.getBlockType(2, 0));
+    assertEquals(
+        Block.Type.EXIT,
+        plateau.getBlockType(2, 0)
+    );
 
-    assertEquals(Block.Type.WALL,
-            plateau.getBlockType(1, 1));
+    assertEquals(
+        Block.Type.WALL,
+        plateau.getBlockType(1, 1)
+    );
 }
 
 
@@ -221,6 +233,125 @@ void crosscheckPlateauAvecCarteDeReference()
             );
         }
     }
+}
+
+
+private String creerCarteTmx(String[][] reference) throws Exception {
+
+    int hauteur = reference.length;
+    int largeur = reference[0].length;
+
+    java.util.StringJoiner ground =
+        new java.util.StringJoiner(",");
+
+    java.util.StringJoiner obstacle =
+        new java.util.StringJoiner(",");
+
+    java.util.StringJoiner animate =
+        new java.util.StringJoiner(",");
+
+    java.util.StringJoiner entity =
+        new java.util.StringJoiner(",");
+
+    for (int y = 0; y < hauteur; y++) {
+
+        if (reference[y].length != largeur) {
+            throw new IllegalArgumentException(
+                "Matrice de reference non rectangulaire"
+            );
+        }
+
+        for (int x = 0; x < largura; x++) {
+
+            String symbole = reference[y][x];
+
+            // Sol franchissable
+            ground.add("37");
+
+            switch (symbole) {
+
+                case "HR" -> {
+                    obstacle.add("0");
+                    animate.add("0");
+                    entity.add("538");
+                }
+
+                case "WL" -> {
+                    obstacle.add("1");
+                    animate.add("0");
+                    entity.add("0");
+                }
+
+                case "EX" -> {
+                    obstacle.add("0");
+                    animate.add("537");
+                    entity.add("0");
+                }
+
+                case "__" -> {
+                    obstacle.add("0");
+                    animate.add("0");
+                    entity.add("0");
+                }
+
+                default -> throw new IllegalArgumentException(
+                    "Symbole inconnu dans la reference : " + symbole
+                );
+            }
+        }
+    }
+
+    String xml = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <map version="1.10"
+             tiledversion="1.12.2"
+             orientation="orthogonal"
+             renderorder="right-down"
+             width="%d"
+             height="%d"
+             tilewidth="30"
+             tileheight="30"
+             infinite="0">
+
+            <tileset firstgid="1"
+                     source="../../tsx/grass.tsx"/>
+
+            <tileset firstgid="528"
+                     source="../../tsx/animate.tsx"/>
+
+            <tileset firstgid="538"
+                     source="../../tsx/entity.tsx"/>
+
+            <layer id="1" name="Ground"
+                   width="%d" height="%d">
+                <data encoding="csv">%s</data>
+            </layer>
+
+            <layer id="2" name="Obstacle"
+                   width="%d" height="%d">
+                <data encoding="csv">%s</data>
+            </layer>
+
+            <layer id="3" name="Animate"
+                   width="%d" height="%d">
+                <data encoding="csv">%s</data>
+            </layer>
+
+            <layer id="4" name="Entity"
+                   width="%d" height="%d">
+                <data encoding="csv">%s</data>
+            </layer>
+
+        </map>
+        """.formatted(
+            largura, hauteur,
+            largura, hauteur, ground,
+            largura, hauteur, obstacle,
+            largura, hauteur, animate,
+            largura, hauteur, entity
+        );
+
+    return maps.createTmx("island", xml);
 }
 
 
