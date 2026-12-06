@@ -248,4 +248,117 @@ class PlateauTest {
         assertEquals(3, plateau.getNombreTotalTresors());
         assertEquals(2, plateau.getTresorsCollectes());
     }
+
+
+@Test
+void rightRemplacerUnBlocSansModifierLesAutres() {
+
+    Plateau plateau = new Plateau(4, 4);
+
+    plateau.setBlock(1, 2, Block.wall(null));
+
+    assertEquals(
+        Block.Type.WALL,
+        plateau.getBlockType(1, 2)
+    );
+
+    plateau.setBlock(1, 2, Block.exit());
+
+    assertEquals(
+        Block.Type.EXIT,
+        plateau.getBlockType(1, 2)
+    );
+
+    assertEquals(
+        Block.Type.EMPTY,
+        plateau.getBlockType(0, 0)
+    );
+
+    assertEquals(
+        Block.Type.EMPTY,
+        plateau.getBlockType(2, 2)
+    );
+}
+
+
+
+@Test
+void rightInteractionCaseVideSansEffet() {
+
+    Plateau plateau = new Plateau(3, 3);
+
+    BlockEffects effects =
+        plateau.interact(new Position(1, 1));
+
+    assertEquals(0, effects.damage());
+    assertNull(effects.destination());
+    assertFalse(effects.exit());
+    assertNull(effects.trigger());
+
+    assertFalse(plateau.isInteracable());
+}
+
+
+@Test
+void boundaryPlateauDeTailleMinimale() {
+
+    Plateau plateau = new Plateau(1, 1);
+
+    assertEquals(1, plateau.getLargeur());
+    assertEquals(1, plateau.getHauteur());
+
+    assertTrue(
+        plateau.isInsideMap(new Position(0, 0))
+    );
+
+    assertFalse(
+        plateau.isInsideMap(new Position(1, 0))
+    );
+
+    assertFalse(
+        plateau.isInsideMap(new Position(0, 1))
+    );
+
+    assertTrue(
+        plateau.isFree(new Position(0, 0))
+    );
+
+    plateau.setBlock(0, 0, Block.wall(null));
+
+    assertFalse(
+        plateau.isFree(new Position(0, 0))
+    );
+}
+
+
+@Test
+void boundaryDeuxMursDontUnSeulEstFranchissable() {
+
+    Plateau plateau = new Plateau(4, 3);
+
+    Trigger trigger = createTrigger();
+    trigger.setActived();
+
+    // Premier mur : franchissable
+    plateau.setBlock(
+        1, 1, Block.wall(trigger)
+    );
+
+    // Deuxieme mur : toujours solide
+    plateau.setBlock(
+        2, 1, Block.wall(null)
+    );
+
+    // Position chevauchant les deux cases
+    Position position =
+        new Position(1.5f, 1.0f);
+
+    assertTrue(plateau.isInsideMap(position));
+
+    assertFalse(
+        plateau.isFree(position),
+        "Le passage doit rester bloque si un mur est solide"
+    );
+}
+
 }

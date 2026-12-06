@@ -2,7 +2,7 @@ package fr.ul.acl.model;
 
 public class Hero extends Entity {
 
-    private static final int MAX_HP = 1000000;
+    private static final int MAX_HP = 1000;
     private static final long INVULNERABILITY_DURATION = 1000; // 1 second
 
     private int healthPoints;

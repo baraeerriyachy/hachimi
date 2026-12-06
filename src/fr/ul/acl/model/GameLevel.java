@@ -26,6 +26,11 @@ public final class GameLevel {
                 difficulties = folders
                         .filter(Files::isDirectory)
                         .map(path -> path.getFileName().toString())
+                        .sorted(Comparator.comparingInt(name -> switch (name) {
+                                    case "island" -> 1;
+                                    case "dungeon" -> 2;
+                                    default -> 3;
+                        }))
                         .toList();
             }
 
@@ -37,16 +42,7 @@ public final class GameLevel {
                 try (var files = Files.list(difficultyPath)) {
                     List<Path> maps = files
                             .filter(path -> path.toString().endsWith(".tmx"))
-                            .sorted(Comparator.comparingInt(path -> {
-                                String name = path.getFileName().toString()
-                                        .replaceFirst("(?i)\\.tmx$", "");
-
-                                return switch (name) {
-                                    case "island" -> 1;
-                                    case "dungeon" -> 2;
-                                    default -> 3;
-                                };
-                            }))
+                            .sorted()
                             .toList();
 
                     for (Path map : maps) {
