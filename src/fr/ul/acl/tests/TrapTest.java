@@ -85,31 +85,73 @@ private String cartePiegeTmx() throws Exception {
         assertEquals(0, p.interact(new Position(0, 0)).damage());
     }
 
-    @Test void contactAvecPiegeDiminuePointsDeVie() throws Exception {
-        String file = maps.create("easy", """
-                __ __ __ __
-                __ HR TR __
-                __ EX __ __
-                """);
-        HachimiGame game = new HachimiGame(new GameLevel("Piege", 1, file));
-        assertEquals(100, game.getHero().getHealthPoints());
-        game.evolve(Cmd.RIGHT);
-        game.evolve(Cmd.RIGHT);
-        assertEquals(90, game.getHero().getHealthPoints());
-        assertEquals(1.4f, game.getHero().getPos().x, EPS);
-    }
+   
+@Test
+void contactAvecPiegeDiminuePointsDeVie() throws Exception {
 
-    @Test void invulnerabiliteEviteDegatsImmediatsRepetes() throws Exception {
-        String file = maps.create("easy", """
-                __ __ __ __
-                __ HR TR __
-                __ EX __ __
-                """);
-        HachimiGame game = new HachimiGame(new GameLevel("Piege", 1, file));
-        game.evolve(Cmd.RIGHT);
-        game.evolve(Cmd.RIGHT);
-        int life = game.getHero().getHealthPoints();
-        game.evolve(Cmd.RIGHT);
-        assertEquals(life, game.getHero().getHealthPoints());
-    }
+    String file = cartePiegeTmx();
+
+    HachimiGame game = new HachimiGame(
+        new GameLevel("Piege", 1, file)
+    );
+
+    int vieInitiale = game.getHero().getHealthPoints();
+
+    int degatsAttendus = game.getPlateau()
+        .interact(new Position(2, 1))
+        .damage();
+
+    assertTrue(vieInitiale > 0);
+    assertTrue(degatsAttendus > 0);
+
+    game.evolve(Cmd.RIGHT);
+    game.evolve(Cmd.RIGHT);
+
+    assertEquals(
+        vieInitiale - degatsAttendus,
+        game.getHero().getHealthPoints(),
+        "Le piege doit retirer les degats configures"
+    );
+
+    assertEquals(
+        1.4f,
+        game.getHero().getPos().x,
+        EPS
+    );
+}
+
+
+   
+@Test
+void invulnerabiliteEviteDegatsImmediatsRepetes()
+        throws Exception {
+
+    String file = cartePiegeTmx();
+
+    HachimiGame game = new HachimiGame(
+        new GameLevel("Piege", 1, file)
+    );
+
+    int vieInitiale = game.getHero().getHealthPoints();
+
+    game.evolve(Cmd.RIGHT);
+    game.evolve(Cmd.RIGHT);
+
+    int vieApresPremierContact =
+        game.getHero().getHealthPoints();
+
+    assertTrue(
+        vieApresPremierContact < vieInitiale,
+        "Le premier contact doit provoquer des degats"
+    );
+
+    game.evolve(Cmd.RIGHT);
+
+    assertEquals(
+        vieApresPremierContact,
+        game.getHero().getHealthPoints(),
+        "Le heros doit etre protege contre des degats immediats repetes"
+    );
+}
+
 }
