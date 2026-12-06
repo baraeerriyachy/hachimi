@@ -286,10 +286,65 @@ void departManquantEstRefuse() throws Exception {
         "Le lecteur doit signaler l'absence de position de depart"
     );
 }
-    @Test void identifiantRequisPourLevier() throws Exception {
-        String file = maps.create("easy", "HR LV\n__ EX\n");
-        assertThrows(IOException.class, () -> new MapReader(file));
-    }
+    
+@Test
+void identifiantRequisPourLevier() throws Exception {
+
+    String xml = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <map version="1.10"
+             tiledversion="1.12.2"
+             orientation="orthogonal"
+             width="2"
+             height="2"
+             tilewidth="30"
+             tileheight="30"
+             infinite="0">
+
+            <tileset firstgid="1"
+                     source="../../tsx/grass.tsx"/>
+
+            <tileset firstgid="538"
+                     source="../../tsx/entity.tsx"/>
+
+            <layer name="Ground" width="2" height="2">
+                <data encoding="csv">
+                    37,37,
+                    37,37
+                </data>
+            </layer>
+
+            <layer name="Entity" width="2" height="2">
+                <data encoding="csv">
+                    538,0,
+                    0,0
+                </data>
+            </layer>
+
+            <objectgroup name="Animate_id">
+                <object id="1"
+                        name=""
+                        type="lever"
+                        x="30"
+                        y="0"/>
+            </objectgroup>
+
+        </map>
+        """;
+
+    String fichier = maps.createTmx("island", xml);
+
+    IOException exception = assertThrows(
+        IOException.class,
+        () -> new MapReader(fichier)
+    );
+
+    assertEquals(
+        "Identifiant manquant !",
+        exception.getMessage()
+    );
+}
+
 
 
 @Test
