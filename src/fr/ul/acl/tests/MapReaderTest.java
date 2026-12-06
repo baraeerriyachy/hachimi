@@ -153,10 +153,18 @@ void lignesVidesDansLeCsvTmxSontIgnorees() throws Exception {
     assertEquals(new Point(0, 0), reader.getDepart());
 }
 
-    @Test void fichierInexistantDeclencheIOException() {
-        assertThrows(IOException.class,
-                () -> new MapReader("easy/carte_introuvable_acl.txt"));
-    }
+   @Test
+void fichierInexistantDeclencheIOException() {
+
+    IOException exception = assertThrows(
+        IOException.class,
+        () -> new MapReader("island/carte_introuvable_acl")
+    );
+
+    assertTrue(
+        exception.getMessage().contains("Carte introuvable")
+    );
+}
 
   
 @Test
