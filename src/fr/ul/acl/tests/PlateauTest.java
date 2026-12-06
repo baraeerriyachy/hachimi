@@ -331,4 +331,34 @@ void boundaryPlateauDeTailleMinimale() {
 }
 
 
+@Test
+void boundaryDeuxMursDontUnSeulEstFranchissable() {
+
+    Plateau plateau = new Plateau(4, 3);
+
+    Trigger trigger = createTrigger();
+    trigger.setActived();
+
+    // Premier mur : franchissable
+    plateau.setBlock(
+        1, 1, Block.wall(trigger)
+    );
+
+    // Deuxieme mur : toujours solide
+    plateau.setBlock(
+        2, 1, Block.wall(null)
+    );
+
+    // Position chevauchant les deux cases
+    Position position =
+        new Position(1.5f, 1.0f);
+
+    assertTrue(plateau.isInsideMap(position));
+
+    assertFalse(
+        plateau.isFree(position),
+        "Le passage doit rester bloque si un mur est solide"
+    );
+}
+
 }
