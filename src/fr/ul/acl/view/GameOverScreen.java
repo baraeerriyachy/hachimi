@@ -6,8 +6,7 @@ import java.awt.*;
 import fr.ul.acl.model.HachimiGame;
 
 public class GameOverScreen extends JPanel {
-    //private static final int TIME_LIMIT = 120;
-    public static final int TIME_LIMIT = 120;
+    public static final int TIME_LIMIT = 180;
     private static final int HP_LIMIT = 60;
 
     private static final Dimension BUTTON_SIZE =

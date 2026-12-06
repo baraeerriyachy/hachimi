@@ -16,7 +16,7 @@ public class HachimiPainter implements GamePainter {
     private static final int TAILLE_CASE = 60;
 
     // Fixed viewport dimensions
-    private static final int MAX_WIDTH = 960;
+    private static final int MAX_WIDTH = 1560;
 	private static final int MAX_HEIGHT = 720;
 
 	private final int screenWidth;
@@ -30,38 +30,15 @@ public class HachimiPainter implements GamePainter {
 
     private int cameraX = 0;
     private int cameraY = 0;
+    private int mapWidth;
+	private	int mapHeight;
 
-    private Map<String, Image> images = new HashMap<>();
-    private Map<String, VisualEffect> visuals = new HashMap<>();
+    private static Map<String, Image> images = new HashMap<>();
+    private static Map<String, VisualEffect> visuals = new HashMap<>();
 
-    private void loadImage(String name, String filename) {
-        URL url = getClass().getResource("/" + filename);
-
-        if (url == null) {
-            throw new IllegalStateException(filename + " not found!");
-        }
-
-        images.put(name, new ImageIcon(url).getImage());
-    }
-
-    /**
-     * Constructeur du painter.
-     *
-     * @param game le jeu à afficher
-     */
-    public HachimiPainter(HachimiGame game) {
-        this.game = game;
-		int mapWidth = game.getPlateau().getLargeur() * TAILLE_CASE;
-		int mapHeight = game.getPlateau().getHauteur() * TAILLE_CASE;
-
-		scroll = mapWidth > MAX_WIDTH || mapHeight > MAX_HEIGHT;
-
-		screenWidth = Math.min(mapWidth, MAX_WIDTH);
-		screenHeight = Math.min(mapHeight, MAX_HEIGHT);
-
-        loadImage("background", "background.jpg");
-        loadImage("wall", "texture/rock.png");
-        loadImage("exit", "exit.gif");
+    static{
+        loadImage("background", "background.gif");
+        loadImage("exit", "texture/exit.gif");
         loadImage("trap", "texture/trap.gif");
         loadImage("portal", "texture/portal.gif");
         loadImage("torch", "texture/torch.gif");
@@ -85,26 +62,65 @@ public class HachimiPainter implements GamePainter {
         }
     }
 
+    
+    private static void loadImage(String name, String filename) {
+        URL url = HachimiPainter.class.getResource("/" + filename);
+
+        if (url == null) {
+            throw new IllegalStateException(filename + " not found!");
+        }
+
+        images.put(name, new ImageIcon(url).getImage());
+    }
+
+    /**
+     * Constructeur du painter.
+     *
+     * @param game le jeu à afficher
+     */
+    public HachimiPainter(HachimiGame game) {
+        this.game = game;
+		mapWidth = game.getPlateau().getLargeur() * TAILLE_CASE;
+		mapHeight = game.getPlateau().getHauteur() * TAILLE_CASE;
+
+		scroll = mapWidth > MAX_WIDTH || mapHeight > MAX_HEIGHT;
+
+		screenWidth = Math.min(mapWidth, MAX_WIDTH);
+		screenHeight = Math.min(mapHeight, MAX_HEIGHT);
+
+        loadImage("map", "HachimiMap/world/" + game.getLevel().getMapFile() + ".png");
+        try {
+            loadImage("edge", "HachimiMap/world/" + game.getLevel().getMapFile() + "front.png");
+        }
+        catch (Exception e) {
+            images.remove("edge");
+        }
+    }
+
     /**
      * Dessine le jeu dans une fenêtre de dimensions fixes.
      */
     @Override
     public void draw(BufferedImage im) {
 
-		if(scroll)
-        	updateCamera();
+        if (scroll) {
+            updateCamera();
+        }
 
         Graphics2D screen = im.createGraphics();
 
-        // Background
-        drawBackground(screen, im.getWidth(), im.getHeight());
-
         // World rendering (map coordinates)
         Graphics2D world = (Graphics2D) screen.create();
+
         world.translate(-cameraX, -cameraY);
 
+        // Background in world coordinates
+        drawBackground(world);
+
+        // Map
         drawPlateau(world);
 
+        // Monsters
         for (Monstre m : game.getMonstres()) {
             drawEntity(
                 world,
@@ -116,11 +132,17 @@ public class HachimiPainter implements GamePainter {
         world.dispose();
 
         // Darkness overlay
-		if(game.getLevel().isDark())
-        	drawDarkness(screen, im.getWidth(), im.getHeight());
+        if (game.getLevel().isDark()) {
+            drawDarkness(
+                screen,
+                im.getWidth(),
+                im.getHeight()
+            );
+        }
 
         // Hero remains visible above the darkness
         Graphics2D heroLayer = (Graphics2D) screen.create();
+
         heroLayer.translate(-cameraX, -cameraY);
 
         drawHero(heroLayer);
@@ -303,6 +325,17 @@ public class HachimiPainter implements GamePainter {
             images.get(animation),
             hero
         );
+
+        if(images.get("edge") == null)
+            return;
+
+        crayon.drawImage(
+            images.get("edge"),
+            0, 0, 
+            mapWidth,
+            mapHeight,
+            null
+        );
     }
 
     private void drawPlateau(Graphics2D crayon) {
@@ -314,41 +347,54 @@ public class HachimiPainter implements GamePainter {
             for (int x = 0; x < p.getLargeur(); x++) {
 
                 String image = switch (p.getBlockType(x, y)) {
-                    case WALL -> "wall";
                     case TRAP -> "trap";
                     case PORTAL -> "portal";
                     case EXIT -> "exit";
-                    case TRIGGER -> "";
-                    case EMPTY -> null;
+                    default -> null;
                 };
 
                 Trigger t = p.getBlockTrigger(x, y);
 
-                if (image == null)
+                if (t != null)
+                {
+                    if(t instanceof Mechanism)
+                    {
+                        crayon.drawImage(
+                            t.getImage(),
+                            x * TAILLE_CASE,
+                            y * TAILLE_CASE,
+                            TAILLE_CASE*2,
+                            TAILLE_CASE*2,
+                            null
+                        );
+                    }
+                    else
+                        drawBlock(crayon, t.getImage(), x, y);
+                }
+                else if (image == null)
                     continue;
-
-                else if (t != null)
-                    drawBlock(crayon, t.getImage(), x, y);
-
                 else
                     drawBlock(crayon, images.get(image), x, y);
             }
         }
     }
 
-    private void drawBackground(
-        Graphics2D crayon,
-        int w,
-        int h
-    ) {
-
+    private void drawBackground(Graphics2D crayon) {
         crayon.drawImage(
             images.get("background"),
-            0, 0, w, h,
+            0, 0, 
+            scroll ? mapWidth : MAX_WIDTH,
+            scroll ? mapHeight : MAX_HEIGHT,
             null
         );
-		// crayon.setColor(new Color(0, 0, 0));
-    	// crayon.fillRect(0, 0, w, h);
+
+        crayon.drawImage(
+            images.get("map"),
+            0, 0, 
+            mapWidth,
+            mapHeight,
+            null
+        );
     }
 
     private void drawEntity(
@@ -371,7 +417,6 @@ public class HachimiPainter implements GamePainter {
         int x,
         int y
     ) {
-
         drawUnit(
             crayon,
             image,

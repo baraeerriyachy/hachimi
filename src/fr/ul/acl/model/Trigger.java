@@ -16,9 +16,6 @@ public class Trigger {
     }
 
     public Trigger(VisualEffect visual) {
-        if (visual == null) {
-            throw new IllegalArgumentException("VisualEffect cannot be null.");
-        }
         this.visual = visual;
         this.activated = false;
         this.playingVisual = false;
@@ -26,8 +23,10 @@ public class Trigger {
 
     public void activate() {
         if (!activated) {
-            visual.reset();
-            playingVisual = true;
+            if (visual != null) {
+                visual.reset();
+                playingVisual = true;
+            }
             activated = true;
 
             for(Mechanism m : dependents){
@@ -66,7 +65,8 @@ public class Trigger {
             visual.nextFrame();
             return i;
         }
-
+        if (visual == null)
+            return null;
         if(activated)
             return visual.getLastFrame();
         else

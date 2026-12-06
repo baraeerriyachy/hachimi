@@ -6,32 +6,32 @@ public final class Config {
 
     public static final Map<String, Map<String, Integer>> DAMAGE = Map.of(
         "ghost", Map.of(
-            "easy", 5,
+            "island", 5,
             "moderate", 10,
-            "difficult", 15
+            "dungeon", 15
         ),
         "zombie", Map.of(
-            "easy", 10,
+            "island", 10,
             "moderate", 20,
-            "difficult", 30
+            "dungeon", 30
         ),
         "trap", Map.of(
-            "easy", 10,
+            "island", 10,
             "moderate", 15,
-            "difficult", 20
+            "dungeon", 20
         )
     );
 
     public static final Map<String, Map<String, Float>> SPEED = Map.of(
         "ghost", Map.of(
-            "easy", 0.15f,
+            "island", 0.15f,
             "moderate", 0.2f,
-            "difficult", 0.3f
+            "dungeon", 0.3f
         ),
         "zombie", Map.of(
-            "easy", 0.02f,
+            "island", 0.02f,
             "moderate", 0.03f,
-            "difficult", 0.05f
+            "dungeon", 0.05f
         )
     );
 }

@@ -3,30 +3,75 @@ package fr.ul.acl.model;
 
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Comparator;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.io.IOException;
 
 public final class GameLevel {
 
     private static final List<GameLevel> LEVELS = new ArrayList<>();
     public static int LatestDifficulty;
 
-    public static String[] DIFFICULTIES = {
-            "easy", "moderate", "difficult"
-        };
+    private static final Path WORLD_PATH =
+        Path.of("src/fr/ul/acl/resource/HachimiMap/world");
+
+    public static String[] DIFFICULTIES;
     
     static {
-        for (int difficulty = 1; difficulty <= 3; difficulty++) {
-            for (int level = 1; level <= 3; level++) {
-                LEVELS.add(new GameLevel(
-                    "Level " + level + " - " + DIFFICULTIES[difficulty-1],
-                    difficulty,
-                    DIFFICULTIES[difficulty-1] + "/level" + level + ".txt"
-                ));
+        try {
+            List<String> difficulties;
+
+            try (var folders = Files.list(WORLD_PATH)) {
+                difficulties = folders
+                        .filter(Files::isDirectory)
+                        .map(path -> path.getFileName().toString())
+                        .sorted(Comparator.comparingInt(name -> switch (name) {
+                                    case "island" -> 1;
+                                    case "dungeon" -> 2;
+                                    default -> 3;
+                        }))
+                        .toList();
             }
+
+            DIFFICULTIES = difficulties.toArray(new String[0]);
+
+            for (int difficulty = 0; difficulty < DIFFICULTIES.length; difficulty++) {
+                Path difficultyPath = WORLD_PATH.resolve(DIFFICULTIES[difficulty]);
+
+                try (var files = Files.list(difficultyPath)) {
+                    List<Path> maps = files
+                            .filter(path -> path.toString().endsWith(".tmx"))
+                            .sorted()
+                            .toList();
+
+                    for (Path map : maps) {
+                        String filename = map.getFileName().toString()
+                                .replaceFirst("(?i)\\.tmx$", "");
+
+                        String difficultyName = DIFFICULTIES[difficulty];
+                        difficultyName = difficultyName.substring(0, 1).toUpperCase()
+                                + difficultyName.substring(1);
+
+                        String levelName = filename.substring(0, 1).toUpperCase()
+                                + filename.substring(1);
+
+                        LEVELS.add(new GameLevel(
+                                levelName + " - " + difficultyName,
+                                difficulty + 1,
+                                DIFFICULTIES[difficulty] + "/" + filename
+                        ));
+                    }
+                }
+            }
+
+            for (int i = 0; i < LEVELS.size(); i++) {
+                LEVELS.get(i).unlock();
+            }
+
+        } catch (IOException e) {
+            throw new ExceptionInInitializerError(e);
         }
-        for(int i = 0; i < 6; i++){
-            LEVELS.get(i).unlock();
-        }
-        LEVELS.get(5).setDark();
     }
 
     private final String name;

@@ -100,15 +100,18 @@ public class HachimiGame implements Game {
 		}
 
 		Position pos = hero.getNewPos();
-
+		
 		if(!plateau.isInsideMap(pos)){
-			message = "You cannot leave the map.";
+			message = "There's nowhere to go.";
 			return hero.getPos();
 		}
 			
-
-		if (!plateau.isFree(pos)){
-			message = "An obstacle is blocking your way.";
+		int blockFlag = plateau.isFree(pos);
+		if (blockFlag > 0){
+			if(blockFlag == 1)
+				message = "Something is blocking the way.";
+			else
+				message = "You can't cross here. Watch your step!";
 			return hero.getPos();
 		}
 
