@@ -1,285 +1,224 @@
-
 package fr.ul.acl.tests;
 
 import static org.junit.jupiter.api.Assertions.*;
 
 import org.junit.jupiter.api.Test;
 
-import fr.ul.acl.model.Hero;
+import fr.ul.acl.model.GameLevel;
 
-/**
- * Sprint 3 / Sprint 4 :
- * Tests unitaires et de regression du heros.
- *
- * Adaptation aux nouveaux points de vie :
- * MAX_HP = 1000.
- */
-class HeroTest {
-
-    // ========================================
-    // TEST 1 : INITIALISATION
-    // ========================================
+class GameLevelTest {
 
     @Test
-    void constructeurInitialiseCorrectementLeHero() {
+    void constructeurInitialiseCorrectementLeNiveau() {
+        GameLevel level = new GameLevel(
+                "Test Level", 2, "moderate/level1.txt");
 
-        Hero hero = new Hero(2.0f, 3.0f);
+        assertEquals("Test Level", level.getName());
+        assertEquals(2, level.getDifficulty());
+        assertEquals("moderate/level1.txt", level.getMapFile());
 
-        assertEquals(1000, hero.getMaxHp());
-
-        assertEquals(
-            hero.getMaxHp(),
-            hero.getHealthPoints()
-        );
-
-        assertEquals(2.0f, hero.getPos().x);
-        assertEquals(3.0f, hero.getPos().y);
-
-        assertEquals("idle", hero.getAnimationState());
-        assertEquals("front", hero.getAnimationDirection());
-
-        assertFalse(hero.isDead());
+        assertTrue(level.isLocked());
+        assertFalse(level.isDark());
+        assertEquals(0, level.getStars());
     }
-
-    // ========================================
-    // TEST 2 : DIRECTION INITIALE
-    // ========================================
 
     @Test
-    void directionInitialeEstFront() {
+    void constructeurRefuseLesInformationsInvalides() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new GameLevel(null, 1, "map.txt"));
 
-        Hero hero = new Hero(1.0f, 1.0f);
+        assertThrows(IllegalArgumentException.class,
+                () -> new GameLevel("", 1, "map.txt"));
 
-        assertEquals(
-            "front",
-            hero.getAnimationDirection()
-        );
+        assertThrows(IllegalArgumentException.class,
+                () -> new GameLevel("Test", -1, "map.txt"));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new GameLevel("Test", 4, "map.txt"));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new GameLevel("Test", 1, null));
+
+        assertThrows(IllegalArgumentException.class,
+                () -> new GameLevel("Test", 1, ""));
     }
-
-    // ========================================
-    // TEST 3 : DIRECTIONS DE DEPLACEMENT
-    // ========================================
 
     @Test
-    void animationDirectionSuitLaDirectionDuDeplacement() {
+    void debloquerUnNiveauLeRendAccessible() {
+        GameLevel level = new GameLevel(
+                "Test", 2, "moderate/level1.txt");
 
-        Hero hero = new Hero(1.0f, 1.0f);
+        assertTrue(level.isLocked());
 
-        hero.setDirection(1, 0);
-        assertEquals("right", hero.getAnimationDirection());
+        level.unlock();
 
-        hero.setDirection(-1, 0);
-        assertEquals("left", hero.getAnimationDirection());
-
-        hero.setDirection(0, 1);
-        assertEquals("front", hero.getAnimationDirection());
-
-        hero.setDirection(0, -1);
-        assertEquals("back", hero.getAnimationDirection());
+        assertFalse(level.isLocked());
     }
-
-    // ========================================
-    // TEST 4 : CONSERVATION DE LA DIRECTION
-    // ========================================
 
     @Test
-    void animationDirectionConserveLaDerniereDirectionQuandHeroEstImmobile() {
+    void debloquerUnNiveauMetAJourLaDerniereDifficulte() {
+        GameLevel level = new GameLevel(
+                "Test", 3, "difficult/level1.txt");
 
-        Hero hero = new Hero(1.0f, 1.0f);
+        level.unlock();
 
-        hero.setDirection(1, 0);
-
-        assertEquals(
-            "right",
-            hero.getAnimationDirection()
-        );
-
-        hero.setDirection(0, 0);
-
-        assertEquals(
-            "right",
-            hero.getAnimationDirection()
-        );
+        assertEquals(3, GameLevel.LatestDifficulty);
     }
-
-    // ========================================
-    // TEST 5 : ETATS D'ANIMATION
-    // ========================================
 
     @Test
-    void animationStateChangeSelonLaDirection() {
+    void lesEtoilesRepresententLeMeilleurScoreObtenu() {
+        GameLevel level = new GameLevel(
+                "Test", 1, "easy/level1.txt");
 
-        Hero hero = new Hero(1.0f, 1.0f);
+        level.setStars(2);
+        assertEquals(2, level.getStars());
 
-        assertEquals("idle", hero.getAnimationState());
+        level.setStars(1);
+        assertEquals(2, level.getStars());
 
-        hero.setDirection(1, 0);
+        level.setStars(3);
+        assertEquals(3, level.getStars());
 
-        assertEquals("walk", hero.getAnimationState());
-
-        hero.setDirection(0, 0);
-
-        assertEquals("idle", hero.getAnimationState());
+        level.setStars(0);
+        assertEquals(3, level.getStars());
     }
 
-    // ========================================
-    // TEST 6 : TELEPORTATION
-    // ========================================
+    
 
     @Test
-    void teleportDeplaceLeHero() {
+    void nombreDEtoilesDoitEtreEntreZeroEtTrois() {
+        GameLevel level = new GameLevel(
+                "Test", 1, "easy/level1.txt");
 
-        Hero hero = new Hero(1.0f, 2.0f);
+        assertThrows(IllegalArgumentException.class,
+                () -> level.setStars(-1));
 
-        hero.teleport(5, 7);
-
-        assertEquals(5.0f, hero.getPos().x);
-        assertEquals(7.0f, hero.getPos().y);
+        assertThrows(IllegalArgumentException.class,
+                () -> level.setStars(4));
     }
-
-    // ========================================
-    // TEST 7 : RECEPTION DES DEGATS
-    // ========================================
 
     @Test
-    void recevoirDesDegatsDiminueLesPointsDeVie() {
+    void activerObscuriteModifieSonEtat() {
+        GameLevel level = new GameLevel(
+                "Test", 1, "easy/level1.txt");
 
-        Hero hero = new Hero(1.0f, 1.0f);
+        assertFalse(level.isDark());
 
-        int vieInitiale = hero.getHealthPoints();
+        level.setDark();
 
-        assertTrue(hero.takeDamage(30));
-
-        assertEquals(
-            vieInitiale - 30,
-            hero.getHealthPoints()
-        );
-
-        assertEquals("hurt", hero.getAnimationState());
-
-        assertFalse(hero.isDead());
+        assertTrue(level.isDark());
     }
 
-    // ========================================
-    // TEST 8 : DEGATS SUPERIEURS A LA VIE
-    // ========================================
+
+
+
+    // ==================================================
+    // BOUNDARY - Parametres contenant des espaces
+    // ==================================================
 
     @Test
-    void degatsNePeuventPasDepasserLesPointsDeVieRestants() {
+    void boundaryConstructeurRefuseChainesBlanches() {
+        assertThrows(IllegalArgumentException.class,
+                () -> new GameLevel(
+                        "   ", 1, "easy/level1.txt"));
 
-        Hero hero = new Hero(1.0f, 1.0f);
-
-        int degats = hero.getMaxHp() + 50;
-
-        assertTrue(hero.takeDamage(degats));
-
-        assertEquals(0, hero.getHealthPoints());
-
-        assertTrue(hero.isDead());
+        assertThrows(IllegalArgumentException.class,
+                () -> new GameLevel(
+                        "Test", 1, "   "));
     }
 
-    // ========================================
-    // TEST 9 : DEGATS INVALIDES
-    // ========================================
+    // ==================================================
+    // BOUNDARY - Bornes valides des etoiles
+    // ==================================================
 
     @Test
-    void degatsInvalidesSontRefuses() {
+    void boundaryEtoilesZeroEtTroisSontValides() {
+        GameLevel level = new GameLevel(
+                "Test", 1, "easy/level1.txt");
 
-        Hero hero = new Hero(1.0f, 1.0f);
+        assertDoesNotThrow(() -> level.setStars(0));
+        assertEquals(0, level.getStars());
 
-        int vieInitiale = hero.getHealthPoints();
-
-        assertFalse(hero.takeDamage(0));
-
-        assertFalse(hero.takeDamage(-10));
-
-        assertEquals(
-            vieInitiale,
-            hero.getHealthPoints()
-        );
-
-        assertFalse(hero.isDead());
+        assertDoesNotThrow(() -> level.setStars(3));
+        assertEquals(3, level.getStars());
     }
 
-    // ========================================
-    // TEST 10 : HEROS DEJA MORT
-    // ========================================
+    // ==================================================
+    // BOUNDARY - Etat conserve apres une erreur
+    // ==================================================
 
     @Test
-    void unHeroMortNePeutPlusRecevoirDeDegats()
-            throws InterruptedException {
+    void boundaryValeurInvalideNeModifiePasLeScore() {
+        GameLevel level = new GameLevel(
+                "Test", 1, "easy/level1.txt");
 
-        Hero hero = new Hero(1.0f, 1.0f);
+        level.setStars(2);
 
-        // Infliger des degats mortels
-        assertTrue(
-            hero.takeDamage(hero.getMaxHp())
-        );
+        assertThrows(IllegalArgumentException.class,
+                () -> level.setStars(-1));
 
-        assertEquals(0, hero.getHealthPoints());
-        assertTrue(hero.isDead());
+        assertEquals(2, level.getStars());
 
-        // Attendre la fin de l'invulnerabilite
-        Thread.sleep(1100);
+        assertThrows(IllegalArgumentException.class,
+                () -> level.setStars(4));
 
-        // Un heros mort refuse les degats
-        assertFalse(hero.takeDamage(10));
-
-        assertEquals(0, hero.getHealthPoints());
-
-        assertTrue(hero.isDead());
+        assertEquals(2, level.getStars());
     }
 
-    // ========================================
-    // TEST 11 : INVULNERABILITE IMMEDIATE
-    // ========================================
+    // ==================================================
+    // CROSSCHECK - Comparaison avec Java
+    // ==================================================
 
     @Test
-    void heroEstInvulnerablePendantUneSecondeApresAvoirSubiDesDegats() {
+    void crosscheckMeilleurScoreAvecReference() {
+        GameLevel level = new GameLevel(
+                "Test", 1, "easy/level1.txt");
 
-        Hero hero = new Hero(1.0f, 1.0f);
+        java.util.List<Integer> scores =
+                java.util.List.of(1, 3, 0, 2);
 
-        int vieInitiale = hero.getHealthPoints();
+        for (int score : scores) {
+            level.setStars(score);
+        }
 
-        assertTrue(hero.takeDamage(20));
+        int resultatReference =
+                java.util.Collections.max(scores);
 
-        assertFalse(hero.takeDamage(20));
-
-        assertEquals(
-            vieInitiale - 20,
-            hero.getHealthPoints()
-        );
+        assertEquals(resultatReference, level.getStars());
     }
 
-    // ========================================
-    // TEST 12 : FIN DE L'INVULNERABILITE
-    // ========================================
+    // ==================================================
+    // REGRESSION - Cartes disponibles dans le projet
+    // ==================================================
 
-    @Test
-    void heroPeutRecevoirDesDegatsApresLaFinDeLInvulnerabilite()
-            throws InterruptedException {
 
-        Hero hero = new Hero(1.0f, 1.0f);
+@Test
+void regressionToutesLesCartesAnnonceesExistent()
+        throws java.io.IOException {
 
-        int vieInitiale = hero.getHealthPoints();
+    java.util.List<GameLevel> niveaux =
+            GameLevel.getAvailableLevels();
 
-        // Premier coup
-        assertTrue(hero.takeDamage(20));
+    assertFalse(
+        niveaux.isEmpty(),
+        "Aucun niveau disponible dans le projet"
+    );
 
-        assertEquals(
-            vieInitiale - 20,
-            hero.getHealthPoints()
-        );
+    for (GameLevel level : niveaux) {
 
-        // Attendre plus d'une seconde
-        Thread.sleep(1100);
+        String chemin = "/HachimiMap/world/"
+                + level.getMapFile()
+                + ".tmx";
 
-        // Deuxieme coup
-        assertTrue(hero.takeDamage(20));
+        try (java.io.InputStream fichier =
+                GameLevelTest.class.getResourceAsStream(chemin)) {
 
-        assertEquals(
-            vieInitiale - 40,
-            hero.getHealthPoints()
-        );
+            assertNotNull(
+                fichier,
+                "Carte introuvable : " + chemin
+            );
+        }
     }
+}
+
 }
