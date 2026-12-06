@@ -89,12 +89,16 @@ class PlateauTest {
     // Collision
 
     @Test
-    void uneCaseVideEstLibre() {
-        Plateau plateau = new Plateau(5, 5);
+    void boundaryUneCaseEmptyBloqueLePassage() {
+    Plateau plateau = new Plateau(5, 5);
 
-       // assertTrue(plateau.isFree(new Position(2, 2)));
-        assertEquals(0, plateau.isFree(new Position(2, 2)));
+     assertEquals(
+        2,
+        plateau.isFree(new Position(2, 2)),
+        "Une case EMPTY doit empecher le deplacement"
+        );
     }
+
 
     @Test
     void unMurSansTriggerBloqueLePassage() {
@@ -333,31 +337,20 @@ void boundaryDeuxMursDontUnSeulEstFranchissable() {
     trigger.setActived();
 
     // Premier mur : franchissable
-    plateau.setBlock(
-        1, 1, Block.wall(trigger)
-    );
+    plateau.setBlock(1, 1, Block.wall(trigger));
 
     // Deuxieme mur : toujours solide
-    plateau.setBlock(
-        2, 1, Block.wall(null)
-    );
+    plateau.setBlock(2, 1, Block.wall(null));
 
     // Position chevauchant les deux cases
-    Position position =
-        new Position(1.5f, 1.0f);
-      
+    Position position = new Position(1.5f, 1.0f);
+
     assertTrue(plateau.isInsideMap(position));
 
     assertEquals(
-    1,
-    plateau.isFree(position),
-    "Le passage doit rester bloque si un mur est solide"
-);
-
-    assertFalse(
+        1,
         plateau.isFree(position),
         "Le passage doit rester bloque si un mur est solide"
     );
 }
-
 }
