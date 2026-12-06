@@ -158,25 +158,92 @@ void lignesVidesDansLeCsvTmxSontIgnorees() throws Exception {
                 () -> new MapReader("easy/carte_introuvable_acl.txt"));
     }
 
-    @Test void carteVideDeclencheIOException() throws Exception {
-        String file = maps.create("easy", "\n\n");
-        assertThrows(IOException.class, () -> new MapReader(file));
-    }
+  
+@Test
+void carteVideDeclencheIOException() throws Exception {
 
-    @Test void lignesDeLongueursDifferentesSontRefusees() throws Exception {
-        String file = maps.create("easy", "HR __ EX\n__ __\n");
-        assertThrows(IOException.class, () -> new MapReader(file));
-    }
+    String fichier = maps.createTmx("island", "");
 
-    @Test void symboleMalFormeEstRefuse() throws Exception {
-        String file = maps.create("easy", "HR !!\n__ EX\n");
-        assertThrows(IOException.class, () -> new MapReader(file));
-    }
+    IOException exception = assertThrows(
+        IOException.class,
+        () -> new MapReader(fichier)
+    );
 
-    @Test void symboleInconnuEstRefuse() throws Exception {
-        String file = maps.create("easy", "HR XX\n__ EX\n");
-        assertThrows(IOException.class, () -> new MapReader(file));
-    }
+    assertTrue(
+        exception.getMessage().contains("Erreur de lecture XML")
+    );
+}
+
+
+@Test
+void dimensionsInvalidesTmxSontRefusees() throws Exception {
+
+    String xml = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <map version="1.10"
+             orientation="orthogonal"
+             width="0"
+             height="2"
+             tilewidth="30"
+             tileheight="30">
+        </map>
+        """;
+
+    String fichier = maps.createTmx("island", xml);
+
+    assertThrows(
+        IllegalArgumentException.class,
+        () -> new MapReader(fichier)
+    );
+}
+
+
+@Test
+void xmlMalFormeEstRefuse() throws Exception {
+
+    String xml = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <map width="2" height="2">
+            <layer>
+        </map>
+        """;
+
+    String fichier = maps.createTmx("island", xml);
+
+    IOException exception = assertThrows(
+        IOException.class,
+        () -> new MapReader(fichier)
+    );
+
+    assertTrue(
+        exception.getMessage().contains("Erreur de lecture XML")
+    );
+}
+
+
+@Test
+void declarationDoctypeEstRefusee() throws Exception {
+
+    String xml = """
+        <?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE map [
+            <!ELEMENT map ANY>
+        ]>
+        <map width="2" height="2"/>
+        """;
+
+    String fichier = maps.createTmx("island", xml);
+
+    IOException exception = assertThrows(
+        IOException.class,
+        () -> new MapReader(fichier)
+    );
+
+    assertTrue(
+        exception.getMessage().contains("Erreur de lecture XML")
+    );
+}
+
 
   @Test
 void plusieursDepartsSontRefuses() throws Exception {
