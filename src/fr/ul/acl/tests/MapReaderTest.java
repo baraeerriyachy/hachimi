@@ -171,10 +171,8 @@ void boundaryDepartAuCoinInferieurDroit() throws Exception {
 }
 
 
-
 @Test
-void crosscheckPlateauAvecCarteDeReference()
-        throws Exception {
+void crosscheckPlateauAvecCarteDeReference() throws Exception {
 
     String[][] reference = {
         {"HR", "__", "WL", "__"},
@@ -182,59 +180,45 @@ void crosscheckPlateauAvecCarteDeReference()
         {"WL", "__", "__", "__"}
     };
 
-    StringBuilder contenu = new StringBuilder();
+    String fichier = creerCarteTmx(reference);
 
-    for (String[] ligne : reference) {
-        contenu.append(String.join(" ", ligne));
-        contenu.append("\n");
-    }
-
-    String file = maps.create(
-            "easy", contenu.toString()
-    );
-
-    MapReader reader = new MapReader(file);
+    MapReader reader = new MapReader(fichier);
     Plateau plateau = reader.getPlateau();
 
-    assertEquals(reference[0].length,
-            plateau.getLargeur());
+    assertEquals(reference[0].length, plateau.getLargeur());
+    assertEquals(reference.length, plateau.getHauteur());
 
-    assertEquals(reference.length,
-            plateau.getHauteur());
-
-    assertEquals(new Point(0, 0),
-            reader.getDepart());
+    assertEquals(new Point(0, 0), reader.getDepart());
 
     for (int y = 0; y < reference.length; y++) {
-        for (int x = 0;
-             x < reference[y].length; x++) {
+        for (int x = 0; x < reference[y].length; x++) {
 
             String symbole = reference[y][x];
 
-            if (symbole.equals("HR")) {
-                assertEquals(new Point(x, y),
-                        reader.getDepart());
-                continue;
+            if ("HR".equals(symbole)) {
+                assertEquals(
+                    new Point(x, y),
+                    reader.getDepart()
+                );
             }
 
             Block.Type attendu = switch (symbole) {
                 case "WL" -> Block.Type.WALL;
                 case "EX" -> Block.Type.EXIT;
-                case "__" -> Block.Type.EMPTY;
+                case "HR", "__" -> Block.Type.EMPTY;
                 default -> throw new AssertionError(
-                        "Symbole inattendu : " + symbole);
+                    "Symbole inattendu : " + symbole
+                );
             };
 
             assertEquals(
-                    attendu,
-                    plateau.getBlockType(x, y),
-                    "Erreur a la position (" +
-                    x + ", " + y + ")"
+                attendu,
+                plateau.getBlockType(x, y),
+                "Erreur a la position (" + x + ", " + y + ")"
             );
         }
     }
 }
-
 
 private String creerCarteTmx(String[][] reference) throws Exception {
 
@@ -261,7 +245,7 @@ private String creerCarteTmx(String[][] reference) throws Exception {
             );
         }
 
-        for (int x = 0; x < largura; x++) {
+        for (int x = 0; x < largeur; x++) { 
 
             String symbole = reference[y][x];
 
@@ -344,12 +328,12 @@ private String creerCarteTmx(String[][] reference) throws Exception {
 
         </map>
         """.formatted(
-            largura, hauteur,
-            largura, hauteur, ground,
-            largura, hauteur, obstacle,
-            largura, hauteur, animate,
-            largura, hauteur, entity
-        );
+    largeur, hauteur,
+    largeur, hauteur, ground,
+    largeur, hauteur, obstacle,
+    largeur, hauteur, animate,
+    largeur, hauteur, entity
+);
 
     return maps.createTmx("island", xml);
 }
