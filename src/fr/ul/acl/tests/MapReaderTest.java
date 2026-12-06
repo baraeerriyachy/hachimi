@@ -43,23 +43,62 @@ void lectureDUneCarteReelle() throws Exception {
     );
 }
 
-    @Test void formatCarteSimpleEtCoordonnees() throws Exception {
-        String file = maps.create("easy", "HR __ WL\n__ EX __\n");
-        MapReader reader = new MapReader(file);
-        assertEquals(3, reader.getPlateau().getLargeur());
-        assertEquals(2, reader.getPlateau().getHauteur());
-        assertEquals(new Point(0, 0), reader.getDepart());
-        assertEquals(Block.Type.EMPTY, reader.getPlateau().getBlockType(1, 0));
-        assertEquals(Block.Type.WALL, reader.getPlateau().getBlockType(2, 0));
-        assertEquals(Block.Type.EXIT, reader.getPlateau().getBlockType(1, 1));
-    }
+  @Test
+void formatCarteSimpleEtCoordonnees() throws Exception {
 
-    @Test void donneesDuPlateauNonTransposees() throws Exception {
-        String file = maps.create("easy", "__ __ WL\nHR EX __\n");
-        Plateau p = new MapReader(file).getPlateau();
-        assertEquals(Block.Type.WALL, p.getBlockType(2, 0));
-        assertEquals(Block.Type.EMPTY, p.getBlockType(0, 0));
-    }
+    String[][] reference = {
+        {"HR", "__", "WL"},
+        {"__", "EX", "__"}
+    };
+
+    String fichier = creerCarteTmx(reference);
+
+    MapReader reader = new MapReader(fichier);
+    Plateau plateau = reader.getPlateau();
+
+    assertEquals(3, plateau.getLargeur());
+    assertEquals(2, plateau.getHauteur());
+
+    assertEquals(new Point(0, 0), reader.getDepart());
+
+    assertEquals(Block.Type.EMPTY, plateau.getBlockType(1, 0));
+    assertEquals(Block.Type.WALL, plateau.getBlockType(2, 0));
+    assertEquals(Block.Type.EXIT, plateau.getBlockType(1, 1));
+}
+
+   @Test
+void donneesDuPlateauNonTransposees() throws Exception {
+
+    String[][] reference = {
+        {"__", "__", "WL"},
+        {"HR", "EX", "__"}
+    };
+
+    String fichier = creerCarteTmx(reference);
+
+    MapReader reader = new MapReader(fichier);
+    Plateau plateau = reader.getPlateau();
+
+    assertEquals(3, plateau.getLargeur());
+    assertEquals(2, plateau.getHauteur());
+
+    assertEquals(new Point(0, 1), reader.getDepart());
+
+    assertEquals(
+        Block.Type.WALL,
+        plateau.getBlockType(2, 0)
+    );
+
+    assertEquals(
+        Block.Type.EMPTY,
+        plateau.getBlockType(0, 0)
+    );
+
+    assertEquals(
+        Block.Type.EXIT,
+        plateau.getBlockType(1, 1)
+    );
+}
 
     @Test void lignesVidesIgnorees() throws Exception {
         String file = maps.create("easy", "\nHR EX\n\n__ __\n");
