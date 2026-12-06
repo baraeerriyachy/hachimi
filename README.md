@@ -1,4 +1,4 @@
-# Pacman - 2A ISN ACL
+# Hachimi - 2A ISN ACL
 
 Projet réalisé dans le cadre du module **Analyse et Conception de Logiciels** à l'INP Lorraine - ENSEM. 
 
@@ -11,7 +11,7 @@ Ce projet consiste à développer un jeu de type Pac-Man en Java, en mettant en 
 Le projet suit une architecture inspirée du Modèle-vue-contrôleur avec la structure Maven suivante:
 
 ```text
-PACMAN
+hachimi
 └───src
     └───fr
         └───ul
@@ -48,8 +48,8 @@ La progression se fait niveau par niveau et difficulté par difficulté : le jou
 Cloner le dépôt :
 
 ```bash
-git clone https://github.com/baraeerriyachy/pacman.git
-cd pacman
+git clone https://github.com/baraeerriyachy/hachimi.git
+cd hachimi
 ```
 
 Compiler le projet et lancer le jeu :

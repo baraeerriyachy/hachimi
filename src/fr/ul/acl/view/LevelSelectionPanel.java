@@ -1,4 +1,3 @@
-
 package fr.ul.acl.view;
 
 import javax.swing.*;
@@ -183,7 +182,10 @@ public class LevelSelectionPanel extends JPanel {
             buttonContent.setOpaque(false);
 
             JLabel nameLabel = new JLabel(
-                    level.isLocked() ? "🔒" : level.getName());
+                    level.isLocked()
+                            ? getLockedText(level)
+                            : level.getName());
+            nameLabel.setHorizontalAlignment(SwingConstants.CENTER);
 
             nameLabel.setFont(new Font("SansSerif", Font.BOLD, 13));
             nameLabel.setAlignmentX(Component.CENTER_ALIGNMENT);
@@ -228,6 +230,22 @@ public class LevelSelectionPanel extends JPanel {
 
         levelGrid.revalidate();
         levelGrid.repaint();
+    }
+
+    /** Text shown on a locked level: which level must be completed first. */
+    private String getLockedText(GameLevel level) {
+
+        int index = levels.indexOf(level);
+
+        if (index <= 0) {
+            return "Locked";
+        }
+
+        String previous = levels.get(index - 1).getName();
+
+        return "<html><div style='text-align:center; width:95px'>"
+                + "Complete<br>" + previous
+                + "</div></html>";
     }
 
     private void updateStars() {
