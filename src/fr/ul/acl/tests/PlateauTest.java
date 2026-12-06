@@ -248,4 +248,36 @@ class PlateauTest {
         assertEquals(3, plateau.getNombreTotalTresors());
         assertEquals(2, plateau.getTresorsCollectes());
     }
+
+
+@Test
+void rightRemplacerUnBlocSansModifierLesAutres() {
+
+    Plateau plateau = new Plateau(4, 4);
+
+    plateau.setBlock(1, 2, Block.wall(null));
+
+    assertEquals(
+        Block.Type.WALL,
+        plateau.getBlockType(1, 2)
+    );
+
+    plateau.setBlock(1, 2, Block.exit());
+
+    assertEquals(
+        Block.Type.EXIT,
+        plateau.getBlockType(1, 2)
+    );
+
+    assertEquals(
+        Block.Type.EMPTY,
+        plateau.getBlockType(0, 0)
+    );
+
+    assertEquals(
+        Block.Type.EMPTY,
+        plateau.getBlockType(2, 2)
+    );
+}
+
 }
