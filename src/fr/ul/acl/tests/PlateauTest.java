@@ -280,4 +280,22 @@ void rightRemplacerUnBlocSansModifierLesAutres() {
     );
 }
 
+
+
+@Test
+void rightInteractionCaseVideSansEffet() {
+
+    Plateau plateau = new Plateau(3, 3);
+
+    BlockEffects effects =
+        plateau.interact(new Position(1, 1));
+
+    assertEquals(0, effects.damage());
+    assertNull(effects.destination());
+    assertFalse(effects.exit());
+    assertNull(effects.trigger());
+
+    assertFalse(plateau.isInteracable());
+}
+
 }
