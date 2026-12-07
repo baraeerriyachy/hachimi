@@ -45,7 +45,7 @@ public class HachimiPainter implements GamePainter {
         loadImage("zombie", "monstre/zombie.gif");
         loadImage("ghost", "monstre/ghost.gif");
 
-        String[] effectNames = {"lightning", "explosion"};
+        String[] effectNames = {"lightning", "explosion1", "explosion2"};
 
         for (String name : effectNames) {
             visuals.put(name, new VisualEffect("effect/" + name + ".gif"));
@@ -263,28 +263,40 @@ public class HachimiPainter implements GamePainter {
 
         String effectName = game.getVisualEffect();
 
+
+
         if (effectName.isEmpty())
             return;
 
-        VisualEffect visual = visuals.get(effectName);
+        VisualEffect visual = visuals.get(
+            effectName + game.getPlateau().getBoomName()
+        );
 
         BufferedImage beam = visual.getCurrentFrame();
 
         int width = 3 * TAILLE_CASE;
 
         int height = (int) (
-            beam.getHeight()
-            * (width / (double) beam.getWidth())
+            beam.getHeight() * (width / (double) beam.getWidth())
         );
 
-        crayon.drawImage(
-            beam,
-            (game.getHero().getPos().xPrev() - 1) * TAILLE_CASE,
-            (game.getHero().getPos().yPrev() + 1) * TAILLE_CASE - height,
-            width,
-            height,
-            null
-        );
+        Point pos = switch (effectName) {
+            case "explosion" -> game.getPlateau().getBoom();
+            case "lightning" -> new Point(
+                game.getHero().getPos().xPrev(),
+                game.getHero().getPos().yPrev()
+            );
+            default -> null;
+        };
+
+        if (pos != null) {
+            crayon.drawImage(
+                beam,
+                (pos.x - 1) * TAILLE_CASE,
+                (pos.y + 1) * TAILLE_CASE - height,
+                width, height, null
+            );
+        }
 
         if (visual.isFinished()) {
             visual.reset();

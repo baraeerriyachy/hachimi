@@ -1,15 +1,16 @@
 {
-    "activeFile": "tsx/animate.tsx",
+    "activeFile": "world/cave/level1.tmx",
     "expandedProjectPaths": [
-        "input",
-        "difficulty/moderate",
-        "tsx",
-        ".",
         "world/island",
-        "world",
-        "difficulty",
+        "tsx",
+        "difficulty/easy",
+        "world/cave",
+        "difficulty/moderate",
         "difficulty/template",
-        "difficulty/easy"
+        ".",
+        "input",
+        "difficulty",
+        "world"
     ],
     "fileStates": {
         "": {
@@ -183,22 +184,22 @@
         },
         "tsx/animate.tsx": {
             "dynamicWrapping": true,
-            "scaleInDock": 1,
+            "scaleInDock": 1.5,
             "scaleInEditor": 1
         },
         "tsx/cave_coast.tsx": {
             "dynamicWrapping": false,
-            "scaleInDock": 1,
+            "scaleInDock": 1.5,
             "scaleInEditor": 1
         },
         "tsx/cave_ground.tsx": {
             "dynamicWrapping": false,
-            "scaleInDock": 1,
+            "scaleInDock": 1.5,
             "scaleInEditor": 1
         },
         "tsx/cave_object.tsx": {
             "dynamicWrapping": false,
-            "scaleInDock": 1,
+            "scaleInDock": 1.5,
             "scaleInEditor": 4
         },
         "tsx/coast.tsx": {
@@ -232,7 +233,7 @@
         },
         "tsx/entity.tsx": {
             "dynamicWrapping": false,
-            "scaleInDock": 1
+            "scaleInDock": 1.5
         },
         "tsx/grass.tsx": {
             "dynamicWrapping": false,
@@ -244,7 +245,7 @@
         },
         "tsx/rock.tsx": {
             "dynamicWrapping": true,
-            "scaleInDock": 1
+            "scaleInDock": 1.5
         },
         "tsx/spike.tsx": {
             "dynamicWrapping": false,
@@ -254,6 +255,14 @@
         "tsx/tree.tsx": {
             "dynamicWrapping": true,
             "scaleInDock": 1
+        },
+        "world/cave/level1.tmx": {
+            "scale": 1.7986666666666666,
+            "selectedLayer": 3,
+            "viewCenter": {
+                "x": 239.6219421793922,
+                "y": 195.42253521126761
+            }
         },
         "world/dungeon/level2.tmx": {
             "scale": 1.7986666666666666,
@@ -289,7 +298,7 @@
         }
     },
     "last.externalTilesetPath": "C:/Users/Alson Luk Jiu Qi/pacman/src/fr/ul/acl/resource/HachimiMap/tsx",
-    "last.imagePath": "C:/Users/Alson Luk Jiu Qi/pacman/src/fr/ul/acl/resource/HachimiMap/texture/fix/cave_object",
+    "last.imagePath": "C:/Users/Alson Luk Jiu Qi/pacman/src/fr/ul/acl/resource/HachimiMap/texture/animate",
     "map.fixedSize": false,
     "map.height": 2,
     "map.lastUsedFormat": "tmx",
@@ -297,26 +306,23 @@
     "map.tileWidth": 30,
     "map.width": 2,
     "openFiles": [
-        "C:/Users/Alson Luk Jiu Qi/Downloads/assets/dungeon/Tiled_files/Dungeon1.tmx",
-        "world/island/level3.tmx",
-        "world/dungeon/level2.tmx",
-        "tsx/animate.tsx"
+        "world/cave/level1.tmx"
     ],
     "project": "HachimiMap.tiled-project",
     "property.type": "list",
     "recentFiles": [
+        "world/cave/level1.tmx",
+        "tsx/animate.tsx",
         "tsx/cave_ground.tsx",
         "tsx/cave_coast.tsx",
         "tsx/cave_object.tsx",
         "C:/Users/Alson Luk Jiu Qi/Downloads/cave/Tiled_files/Cursed_land.tmx",
-        "tsx/animate.tsx",
         "world/dungeon/level2.tmx",
         "world/island/level3.tmx",
         "C:/Users/Alson Luk Jiu Qi/Downloads/assets/dungeon/Tiled_files/Dungeon1.tmx",
         "world/island/level2.tmx",
         "world/island/level1.tmx",
-        "difficulty/moderate/level3.tmx",
-        "tsx/dungeon_walls_floor.tsx"
+        "difficulty/moderate/level3.tmx"
     ],
     "resizeMap.removeObjects": false,
     "tileset.lastUsedFormat": "tsx",

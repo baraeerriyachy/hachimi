@@ -73,4 +73,8 @@ public class Trigger {
             return visual.getFirstFrame();
     }
 
+    public boolean isPlayingFinished(){
+        return visual.isFinished();
+    }
+
 }

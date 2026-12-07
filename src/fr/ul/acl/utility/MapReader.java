@@ -481,8 +481,8 @@ public class MapReader {
                 plateau.addTreasure(x, y, Block.trigger(new Trigger(VisualEffect.getTexture("tresor"))));
                 break;
 
-            case "landmine":
-                plateau.setBlock(x, y, Block.trap(50, new Trigger(VisualEffect.getTexture("landmine"))));
+            case "landmine", "bomb":
+                plateau.setBlock(x, y, Block.explosive(50, model, new Trigger(VisualEffect.getTexture(model))));
                 break;
             
             case "exit":

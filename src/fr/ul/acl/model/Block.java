@@ -12,6 +12,7 @@ public class Block {
 
     private final Type type;
     private final BlockEffects effect;
+    public String name;
     private List<Rectangle2D.Double> collisionShape;
 
     private Block(Type type, Point destination, int damage, Trigger trigger) {
@@ -51,6 +52,15 @@ public class Block {
         return block;
     }
 
+    public static Block explosive(int damage, String name, Trigger t) {
+        Block block = new Block(Type.TRAP, null, damage, t);
+        block.name = name;
+        block.collisionShape = List.of(
+            new Rectangle2D.Double(-1, -1, 3, 3)
+        );
+        return block;
+    }
+
     public Type getType() {
         return type;
     }
@@ -69,5 +79,13 @@ public class Block {
 
     public List<Rectangle2D.Double> getCollisionShape() {
         return collisionShape;
+    }
+
+    public String getName(){
+        return switch (name) {
+            case "landmine" -> "1";
+            case "bomb" -> "2";
+            default -> "";
+        };
     }
 }

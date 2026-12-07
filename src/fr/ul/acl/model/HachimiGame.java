@@ -45,6 +45,14 @@ public class HachimiGame implements Game {
 	public void evolve(Cmd commande) {
 		if(stopped)
 			return;
+		
+
+		Point b = plateau.getBoom();
+		if(b != null && visualEffect.isEmpty()){
+			int damage = plateau.checkExplosionDamage(hero.getPos());
+			visualEffect = "explosion";
+			hero.takeDamage(damage);
+		}
 
 		clock.update();
 		for (TimedGroup group : timedGroups) {
@@ -125,6 +133,7 @@ public class HachimiGame implements Game {
 			message = "";
 
 		hero.takeDamage(effects.damage());
+		
 
 		return pos;
 	}
@@ -170,6 +179,7 @@ public class HachimiGame implements Game {
 		visualEffect = "";
 		message = "";
 		stopped = false;
+		plateau.resetBoom();
 	
 		Point des = effects.destination();
 		if (des != null) 

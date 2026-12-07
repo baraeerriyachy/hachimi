@@ -11,6 +11,7 @@ public class Plateau {
     private boolean interacable;
     private List<Trigger> tresors = new ArrayList<> ();
     private final List<Point> lightSources = new ArrayList<>();
+    private Point boom;
 
     public Plateau(int largeur, int hauteur) {
         if (largeur <= 0 || hauteur <= 0) {
@@ -123,13 +124,17 @@ public class Plateau {
                 switch (block.getType()) {
 
                     case TRAP:
-                        damage = Math.max(damage, block.getDamage());
                         Trigger t = block.getTrigger();
+                        
                         if(t != null){
-                            if(t.isActivated())
-                                damage = 0;
-                            else
+                            if(!t.isActivated()){
+                                if(block.getCollisionShape() == null)
+                                    damage += block.getDamage();
+                                else
+                                    boom = new Point(x,y);
+                                    
                                 t.activate();
+                            }
                         }
                         interacable = false;
                         break;
@@ -189,4 +194,36 @@ public class Plateau {
             .filter(Trigger::isActivated)
             .count();
 	}
+
+    public Point getBoom(){
+        return boom != null && getBlockTrigger(boom.x, boom.y).isPlayingFinished() ? boom : null;
+    }
+
+    public String getBoomName(){
+        return boom != null ? grid[boom.x][boom.y].getName() : "";
+    }
+
+    public void resetBoom(){
+        boom = null;
+    }
+
+    public int checkExplosionDamage(Position p){
+        Block b = grid[boom.x][boom.y];
+
+        Rectangle2D.Double shape = b.getCollisionShape().get(0);
+
+        double left = boom.x + shape.x;
+        double right = left + shape.width;
+        double top = boom.y + shape.y;
+        double bottom = top + shape.height;
+        
+
+        if (p.x < right &&
+            p.x + 1 > left &&
+            p.y < bottom &&
+            p.y + 1 > top)
+            return b.getDamage();
+        else
+            return 0;
+    }
 }
