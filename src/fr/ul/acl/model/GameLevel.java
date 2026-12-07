@@ -16,26 +16,10 @@ public final class GameLevel {
     private static final Path WORLD_PATH =
         Path.of("src/fr/ul/acl/resource/HachimiMap/world");
 
-    public static String[] DIFFICULTIES;
+    public static String[] DIFFICULTIES = {"island", "cave", "dungeon"};
     
     static {
         try {
-            List<String> difficulties;
-
-            try (var folders = Files.list(WORLD_PATH)) {
-                difficulties = folders
-                        .filter(Files::isDirectory)
-                        .map(path -> path.getFileName().toString())
-                        .sorted(Comparator.comparingInt(name -> switch (name) {
-                                    case "island" -> 1;
-                                    case "dungeon" -> 2;
-                                    default -> 3;
-                        }))
-                        .toList();
-            }
-
-            DIFFICULTIES = difficulties.toArray(new String[0]);
-
             for (int difficulty = 0; difficulty < DIFFICULTIES.length; difficulty++) {
                 Path difficultyPath = WORLD_PATH.resolve(DIFFICULTIES[difficulty]);
 
@@ -77,7 +61,6 @@ public final class GameLevel {
     private final String name;
     private final int difficulty;
     private final String mapFile;
-    private boolean darkness;
     private boolean locked;
     private int stars;
 
@@ -92,7 +75,6 @@ public final class GameLevel {
         this.difficulty = difficulty;
         this.mapFile = mapFile;
         this.locked = true;
-        this.darkness = false;
         this.stars = 0;
     }
 
@@ -138,13 +120,4 @@ public final class GameLevel {
         this.stars = Math.max(this.stars, stars);
     }
 
-    // Actions
-    public void setDark() {
-        darkness = true;
-    }
-
-    // Actions
-    public boolean isDark() {
-        return darkness;
-    }
 }

@@ -17,6 +17,7 @@ public class HachimiGame implements Game {
 	private boolean won;
     private final GameLevel level;
     private List<Monstre> monstres;
+    private boolean darkness;
 	private List<TimedGroup> timedGroups;
 	
 	private BlockEffects effects;
@@ -44,6 +45,14 @@ public class HachimiGame implements Game {
 	public void evolve(Cmd commande) {
 		if(stopped)
 			return;
+		
+
+		Point b = plateau.getBoom();
+		if(b != null && visualEffect.isEmpty()){
+			int damage = plateau.checkExplosionDamage(hero.getPos());
+			visualEffect = "explosion";
+			hero.takeDamage(damage);
+		}
 
 		clock.update();
 		for (TimedGroup group : timedGroups) {
@@ -124,6 +133,7 @@ public class HachimiGame implements Game {
 			message = "";
 
 		hero.takeDamage(effects.damage());
+		
 
 		return pos;
 	}
@@ -169,6 +179,7 @@ public class HachimiGame implements Game {
 		visualEffect = "";
 		message = "";
 		stopped = false;
+		plateau.resetBoom();
 	
 		Point des = effects.destination();
 		if (des != null) 
@@ -194,6 +205,7 @@ public class HachimiGame implements Game {
 
 		monstres = lecteur.getMonstres();
 		timedGroups = lecteur.gettimedGroups();
+		darkness = lecteur.getDarkness();
 
 	    won = false;
 		stopped = false;
@@ -204,6 +216,10 @@ public class HachimiGame implements Game {
 	public long getElapsedTime() {
 		return clock.getTime() / 1_000_000_000L;
 	}
+
+    public boolean isDark() {
+        return darkness;
+    }
 }
 
 

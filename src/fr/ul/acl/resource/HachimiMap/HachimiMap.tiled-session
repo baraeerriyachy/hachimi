@@ -1,15 +1,16 @@
 {
-    "activeFile": "world/dungeon/level2.tmx",
+    "activeFile": "world/cave/level1.tmx",
     "expandedProjectPaths": [
-        "difficulty/moderate",
-        "difficulty",
-        "world",
-        "difficulty/easy",
-        ".",
         "world/island",
-        "input",
+        "tsx",
+        "difficulty/easy",
+        "world/cave",
+        "difficulty/moderate",
         "difficulty/template",
-        "tsx"
+        ".",
+        "input",
+        "difficulty",
+        "world"
     ],
     "fileStates": {
         "": {
@@ -100,6 +101,29 @@
         "C:/Users/Alson Luk Jiu Qi/Downloads/assets/dungeon/Tiled_files/Dungeon1.tmx#walls_floor": {
             "scaleInDock": 1
         },
+        "C:/Users/Alson Luk Jiu Qi/Downloads/cave/Tiled_files/Cursed_land.tmx": {
+            "scale": 2,
+            "selectedLayer": 0,
+            "viewCenter": {
+                "x": -14.75,
+                "y": 218.25
+            }
+        },
+        "C:/Users/Alson Luk Jiu Qi/Downloads/cave/Tiled_files/Cursed_land.tmx#Bridges": {
+            "scaleInDock": 1
+        },
+        "C:/Users/Alson Luk Jiu Qi/Downloads/cave/Tiled_files/Cursed_land.tmx#Water_detilazation": {
+            "scaleInDock": 1
+        },
+        "C:/Users/Alson Luk Jiu Qi/Downloads/cave/Tiled_files/Cursed_land.tmx#details": {
+            "scaleInDock": 2
+        },
+        "C:/Users/Alson Luk Jiu Qi/Downloads/cave/Tiled_files/Cursed_land.tmx#spots": {
+            "scaleInDock": 1
+        },
+        "C:/Users/Alson Luk Jiu Qi/Downloads/cave/Tiled_files/Water_detilazation2.tsx": {
+            "scaleInDock": 1
+        },
         "difficulty/easy/level3.tmx": {
             "expandedObjectLayers": [
                 3
@@ -160,8 +184,23 @@
         },
         "tsx/animate.tsx": {
             "dynamicWrapping": true,
-            "scaleInDock": 1,
+            "scaleInDock": 1.5,
             "scaleInEditor": 1
+        },
+        "tsx/cave_coast.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1.5,
+            "scaleInEditor": 1
+        },
+        "tsx/cave_ground.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1.5,
+            "scaleInEditor": 1
+        },
+        "tsx/cave_object.tsx": {
+            "dynamicWrapping": false,
+            "scaleInDock": 1.5,
+            "scaleInEditor": 4
         },
         "tsx/coast.tsx": {
             "dynamicWrapping": false,
@@ -194,7 +233,7 @@
         },
         "tsx/entity.tsx": {
             "dynamicWrapping": false,
-            "scaleInDock": 1
+            "scaleInDock": 1.5
         },
         "tsx/grass.tsx": {
             "dynamicWrapping": false,
@@ -206,7 +245,7 @@
         },
         "tsx/rock.tsx": {
             "dynamicWrapping": true,
-            "scaleInDock": 1
+            "scaleInDock": 1.5
         },
         "tsx/spike.tsx": {
             "dynamicWrapping": false,
@@ -217,12 +256,20 @@
             "dynamicWrapping": true,
             "scaleInDock": 1
         },
+        "world/cave/level1.tmx": {
+            "scale": 1.7986666666666666,
+            "selectedLayer": 3,
+            "viewCenter": {
+                "x": 239.6219421793922,
+                "y": 195.42253521126761
+            }
+        },
         "world/dungeon/level2.tmx": {
             "scale": 1.7986666666666666,
             "selectedLayer": 0,
             "viewCenter": {
-                "x": 299.9444032616753,
-                "y": 224.88880652335067
+                "x": 236.00815418828765,
+                "y": 224.88880652335064
             }
         },
         "world/island/level1.tmx": {
@@ -250,39 +297,38 @@
             }
         }
     },
-    "last.externalTilesetPath": "C:/Users/Alson Luk Jiu Qi/Downloads/assets",
+    "last.externalTilesetPath": "C:/Users/Alson Luk Jiu Qi/pacman/src/fr/ul/acl/resource/HachimiMap/tsx",
     "last.imagePath": "C:/Users/Alson Luk Jiu Qi/pacman/src/fr/ul/acl/resource/HachimiMap/texture/animate",
-    "map.fixedSize": true,
+    "map.fixedSize": false,
     "map.height": 2,
     "map.lastUsedFormat": "tmx",
     "map.tileHeight": 30,
     "map.tileWidth": 30,
     "map.width": 2,
     "openFiles": [
-        "C:/Users/Alson Luk Jiu Qi/Downloads/assets/dungeon/Tiled_files/Dungeon1.tmx",
-        "world/island/level3.tmx",
-        "world/dungeon/level2.tmx"
+        "world/cave/level1.tmx"
     ],
     "project": "HachimiMap.tiled-project",
     "property.type": "list",
     "recentFiles": [
-        "C:/Users/Alson Luk Jiu Qi/Downloads/assets/dungeon/Tiled_files/Dungeon1.tmx",
-        "world/island/level3.tmx",
+        "world/cave/level1.tmx",
+        "tsx/animate.tsx",
+        "tsx/cave_ground.tsx",
+        "tsx/cave_coast.tsx",
+        "tsx/cave_object.tsx",
+        "C:/Users/Alson Luk Jiu Qi/Downloads/cave/Tiled_files/Cursed_land.tmx",
         "world/dungeon/level2.tmx",
+        "world/island/level3.tmx",
+        "C:/Users/Alson Luk Jiu Qi/Downloads/assets/dungeon/Tiled_files/Dungeon1.tmx",
         "world/island/level2.tmx",
         "world/island/level1.tmx",
-        "difficulty/moderate/level3.tmx",
-        "tsx/dungeon_walls_floor.tsx",
-        "difficulty/moderate/level2.tmx",
-        "difficulty/easy/level3.tmx",
-        "C:/Users/Alson Luk Jiu Qi/Downloads/assets/door.tmx",
-        "C:/Users/Alson Luk Jiu Qi/Downloads/assets/doors_lever_chest_animation.tsx",
-        "input/doors_lever_chest_animation.tsx"
+        "difficulty/moderate/level3.tmx"
     ],
     "resizeMap.removeObjects": false,
     "tileset.lastUsedFormat": "tsx",
     "tileset.tileSize": {
         "height": 30,
         "width": 30
-    }
+    },
+    "tileset.type": 1
 }
