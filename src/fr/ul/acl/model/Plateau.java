@@ -136,6 +136,9 @@ public class Plateau {
                                 t.activate();
                             }
                         }
+                        else
+                            damage += block.getDamage();
+                            
                         interacable = false;
                         break;
 

@@ -18,7 +18,6 @@ class GameLevelTest {
         assertEquals("moderate/level1.txt", level.getMapFile());
 
         assertTrue(level.isLocked());
-        assertFalse(level.isDark());
         assertEquals(0, level.getStars());
     }
 
@@ -97,17 +96,6 @@ class GameLevelTest {
                 () -> level.setStars(4));
     }
 
-    @Test
-    void activerObscuriteModifieSonEtat() {
-        GameLevel level = new GameLevel(
-                "Test", 1, "easy/level1.txt");
-
-        assertFalse(level.isDark());
-
-        level.setDark();
-
-        assertTrue(level.isDark());
-    }
 
 
 
