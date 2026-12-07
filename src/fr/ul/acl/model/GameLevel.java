@@ -1,6 +1,10 @@
-
 package fr.ul.acl.model;
 
+import java.io.File;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.util.Properties;
 import java.util.List;
 import java.util.ArrayList;
 import java.util.Comparator;
@@ -12,6 +16,8 @@ public final class GameLevel {
 
     private static final List<GameLevel> LEVELS = new ArrayList<>();
     public static int LatestDifficulty;
+    private static final Properties progress = new Properties();
+    private static final String SAVE_FILE = "save/progress.properties";
 
     private static final Path WORLD_PATH =
         Path.of("src/fr/ul/acl/resource/HachimiMap/world");
@@ -49,9 +55,10 @@ public final class GameLevel {
                 }
             }
 
-            for (int i = 0; i < LEVELS.size(); i++) {
-                LEVELS.get(i).unlock();
-            }
+            loadProgress();
+
+            if (LEVELS.stream().noneMatch(level -> !level.locked))
+                LEVELS.get(0).unlock();
 
         } catch (IOException e) {
             throw new ExceptionInInitializerError(e);
@@ -107,8 +114,14 @@ public final class GameLevel {
 
     // Actions
     public void unlock() {
+        if (!locked)
+            return;
+
         locked = false;
         LatestDifficulty = this.difficulty;
+
+        progress.setProperty(mapFile + ".unlocked", "true");
+        saveProgress();
     }
     
 
@@ -117,7 +130,49 @@ public final class GameLevel {
             throw new IllegalArgumentException("Stars must be between 0 and 3.");
         }
 
-        this.stars = Math.max(this.stars, stars);
+        if (stars > this.stars) {
+            this.stars = stars;
+            progress.setProperty(mapFile + ".stars", String.valueOf(stars));
+            saveProgress();
+        }
+    }
+
+    public static void loadProgress() {
+        File file = new File(SAVE_FILE);
+
+        if (!file.exists()) {
+            System.out.println("No save file found. Starting a new game.");
+        }
+
+        try (FileInputStream input = new FileInputStream(file)) {
+            progress.load(input);
+
+            for (GameLevel level : LEVELS) {
+                level.locked = !Boolean.parseBoolean(
+                        progress.getProperty(level.mapFile + ".unlocked", "false"));
+
+                level.stars = Integer.parseInt(
+                        progress.getProperty(level.mapFile + ".stars", "0"));
+
+                if (!level.locked)
+                    LatestDifficulty = level.difficulty;
+            }
+
+        } catch (IOException | NumberFormatException e) {
+            System.err.println("Unable to load progress: " + e.getMessage());
+        }
+    }
+
+
+    public static void saveProgress() {
+        File file = new File(SAVE_FILE);
+        file.getParentFile().mkdirs();
+
+        try (FileOutputStream output = new FileOutputStream(file)) {
+            progress.store(output, "Hachimi Progress");
+        } catch (IOException e) {
+            System.err.println("Unable to save progress: " + e.getMessage());
+        }
     }
 
 }

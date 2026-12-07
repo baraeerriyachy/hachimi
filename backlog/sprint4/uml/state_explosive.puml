@@ -1,0 +1,36 @@
+
+@startuml
+[*] --> IDLE
+
+IDLE : do / Wait for player contact
+IDLE --> TRIGGERED : Player enters trigger area [not activated]
+
+TRIGGERED : entry / activated = true
+TRIGGERED : do / play count down animation
+TRIGGERED --> EXPLODING : Finish count down and bomb explose
+
+state EXPLODING {
+
+    state "Visual animation" as Animation {
+        [*] --> PLAYING
+        PLAYING : entry / Start explosion animation
+    }
+
+    --
+
+    state "Damage detection" as Damage {
+        [*] --> CHECKING
+
+        CHECKING : do / Check player collision with explosion range
+
+        CHECKING --> DAMAGED : [player collides with explosion range]
+        DAMAGED : entry / Apply damage to player
+        DAMAGED --> [*]
+    }
+}
+
+EXPLODING : exit / Hide explosive
+
+EXPLODING --> IDLE : Animation finished
+
+@enduml

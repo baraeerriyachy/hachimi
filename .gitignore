@@ -1,3 +1,4 @@
 target/
 src/fr/ul/acl/resource/HachimiMap/input/
 src/fr/ul/acl/resource/HachimiMap/tilesize.py
+save/

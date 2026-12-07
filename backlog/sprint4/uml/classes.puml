@@ -1,82 +1,76 @@
+
 @startuml
 skinparam classAttributeIconSize 0
 skinparam packageStyle rectangle
 skinparam linetype ortho
 
 package "fr.ul.acl.start" {
-
     class Main {
         + {static} main(args : String[]) : void
     }
 }
 
 package "fr.ul.acl.engine" {
-
-    class GraphicalInterface {
-    }
-
-    class GameEngineGraphical {
-    }
-
-    interface GameController {
-    }
-
-    interface Game {
-    }
-
-    interface GamePainter {
-    }
-    class GameClock {
-    }
+    class GraphicalInterface
+    class GameEngineGraphical
+    interface GameController
+    interface Game
+    interface GamePainter
+    class GameClock
 }
 
 package "fr.ul.acl.controller" {
     class HachimiController {
-        - Cmd commandeEnCours
-        + HachimiController HachimiController(MusicPlayer)
-        + Cmd getCommand()
-        + void keyPressed(KeyEvent)
-        + void keyReleased(KeyEvent)
-        + void keyTyped(KeyEvent)
-        + void resetCommand()
+        - commandeEnCours : Cmd
+        + HachimiController(musicPlayer : MusicPlayer)
+        + getCommand() : Cmd
+        + keyPressed(e : KeyEvent) : void
+        + keyReleased(e : KeyEvent) : void
+        + keyTyped(e : KeyEvent) : void
+        + resetCommand() : void
     }
+
     enum KeyboardLayout {
         AZERTY
         QWERTY
     }
-    class MusicPlayer {}
+
+    class MusicPlayer
 }
 
 package "fr.ul.acl.utility" {
-    class MonsterInitialiser{
-        + {static} void initialize(Monstre,Plateau)
-        - {static} int getMaxMove(Monstre,Plateau,Point)
+    class MonsterInitialiser {
+        + {static} initialize(m : Monstre, p : Plateau) : void
+        - {static} getMaxMove(m : Monstre, p : Plateau, pos : Point) : int
     }
-    class Config{
-        + {static} Map<String, int> DAMAGE
-        + {static} Map<String, int> SPEED
+
+    class Config {
+        + {static} DAMAGE : Map<String, Integer>
+        + {static} SPEED : Map<String, Integer>
     }
-    class MapReader{
-        - void processModele(String,String,int,int)
-        - void resolveIdentifiedElements()
+
+    class MapReader {
+        - processModele(String, String, int, int) : void
+        - resolveIdentifiedElements() : void
     }
+
     class HelpReader {
-        + {static} JScrollPane helpPane
-        + {static} void loadHelp()
+        + {static} helpPane : JScrollPane
+        + {static} loadHelp() : void
     }
 }
 
 package "fr.ul.acl.model" {
 
     class Mechanism {
-        + boolean canActivate()
+        + canActivate() : boolean
     }
 
     class Trigger {
-        # boolean playingVisual
-        # boolean activated
-        + void activate()
-        + void deactivate()
+        # playingVisual : boolean
+        # activated : boolean
+        + activate() : void
+        + deactivate() : void
     }
 
     class Hero {
@@ -86,6 +80,7 @@ package "fr.ul.acl.model" {
         - lastDamageTime : long
         - animationDirection : String
         - animationState : String
+
         + Hero(x : float, y : float)
         + getAnimationState() : String
         + getAnimationDirection() : String
@@ -97,28 +92,32 @@ package "fr.ul.acl.model" {
         + isDead() : boolean
     }
 
-    class Block{
-    - type : Type
-    - destination : Point
-    - damage : int
-    - trigger : Trigger
-    + {static} EMPTY : Block
-    - Block(type : Type, destination : Point, damage : int)
-    + setTrigger(trigger : Trigger) : void
-    + getTrigger() : Trigger
-    + {static} wall() : Block
-    + {static} exit() : Block
-    + {static} trap(damage : int) : Block
-    + {static} portal(destination : Point) : Block
-    + {static} trigger(trigger : Trigger) : Block
-    + getType() : Type
-    + getDestination() : Point
-    + getDamage() : int
+    class Block {
+        - type : Type
+        - destination : Point
+        - damage : int
+        - trigger : Trigger
+        - collisionShape : List<Rectangle2D.Double>
+
+        + {static} EMPTY : Block
+
+        - Block(type : Type, destination : Point, damage : int, trigger : Trigger)
+        + {static} wall(trigger : Trigger) : Block
+        + {static} exit() : Block
+        + {static} trap(damage : int, trigger : Trigger) : Block
+        + {static} explosive(name : String, damage : int, trigger : Trigger) : Block
+        + {static} portal(destination : Point) : Block
+        + {static} trigger(trigger : Trigger) : Block
+
+        + getType() : Type
+        + getDestination() : Point
+        + getDamage() : int
     }
 
-    enum Type{
+    enum Type {
         WALL
         TRAP
+        EXPLOSIVE
         PORTAL
         EMPTY
         EXIT
@@ -127,8 +126,9 @@ package "fr.ul.acl.model" {
 
     class Position {
         + x : float
-        + y : float 
+        + y : float
         - {static} MARGIN : float
+
         + Position(x : float, y : float)
         + set(x : float, y : float) : void
         + xNext() : int
@@ -139,56 +139,66 @@ package "fr.ul.acl.model" {
     }
 
     class Plateau {
-        - int largeur
-        - int hauteur
-        - Block[][] grid
-        - boolean interacable
-        - List<Point> lightSources
-        + Plateau Plateau(int,int)
-        + void addLightSource(int,int)
-        + List<Point> getLightSources()
-        + boolean isInsideMap(Position)
-        + Block.Type getBlockType(int,int)
-        + Trigger getBlockTrigger(int,int)
-        + boolean isFree(Position)
-        + BlockEffects interact(Position)
-        + void setBlock(int,int,Block)
-        + void addTresure(int,int,Block)
-        + int getLargeur()
-        + int getHauteur()
-        + boolean isInteracable()
-        + int getNombreTotalTresors()
-        + int getTresorsCollectes()
+        - largeur : int
+        - hauteur : int
+        - grid : Block[][]
+        - interacable : boolean
+        - lightSources : List<Point>
+        - boom : Point
+
+        + Plateau(largeur : int, hauteur : int)
+        + addLightSource(x : int, y : int) : void
+        + getLightSources() : List<Point>
+        + isInsideMap(p : Position) : boolean
+        + getBlockType(x : int, y : int) : Block.Type
+        + getBlockTrigger(x : int, y : int) : Trigger
+        + isFree(p : Position) : int
+        + interact(p : Position) : BlockEffects
+        + setBlock(x : int, y : int, block : Block) : void
+        + addTresure(x : int, y : int, block : Block) : void
+        + getLargeur() : int
+        + getHauteur() : int
+        + isInteracable() : boolean
+        + getNombreTotalTresors() : int
+        + getTresorsCollectes() : int
+        + getBoom() : Point
+        + resetBoom() : void
+        + checkExplosionDamage(p : Position) : int
     }
 
     class HachimiGame {
-        - boolean won
-        - BlockEffects effects
-        - String message
-        - String visualEffect
-        - boolean stopped
-        + void evolve(Cmd)
-        + Position evolveHero(Cmd)
-        + boolean isFinished()
-        + void toggleStopped()
-        + void unsetVisual()
-        + boolean hasWon()
-        + void recommencer()
-        + long getElapsedTime()
+        - won : boolean
+        - darkness : boolean
+        - effects : BlockEffects
+        - message : String
+        - visualEffect : String
+        - stopped : boolean
+
+        + evolve(cmd : Cmd) : void
+        + evolveHero(cmd : Cmd) : Position
+        + isFinished() : boolean
+        + toggleStopped() : void
+        + unsetVisual() : void
+        + hasWon() : boolean
+        + recommencer() : void
+        + getElapsedTime() : long
     }
 
     class GameLevel {
-        - {static} List<GameLevel> LEVELS
-        + {static} int LatestDifficulty
-        + {static} String[] DIFFICULTIES
-        - String name
-        - boolean darkness
-        - boolean locked
-        - int stars
-        + {static} List<GameLevel> getAvailableLevels()
-        + String getName()
-        + int getStars(int)
-        + void setStars()
+        - {static} LEVELS : List<GameLevel>
+        - {static} progress : Properties 
+        + {static} LatestDifficulty : int
+        + {static} DIFFICULTIES : String[]
+        - name : String
+        - locked : boolean
+        - stars : int
+
+        + {static} getAvailableLevels() : List<GameLevel>
+        + {static} saveProgress() : void
+        + {static} loadProgress() : void
+        + getName() : String
+        + setStars() : void
+        + unlock() : void
     }
 
     class Monstre {
@@ -196,22 +206,23 @@ package "fr.ul.acl.model" {
         - maxMove : int
         - moveCount : float
         - intangible : boolean
+
         + Monstre(x : float, y : float, damage : int, speed : float, intangible : boolean)
         + {static} zombie(x : float, y : float) : Monstre
         + {static} ghost(x : float, y : float) : Monstre
         + isIntangible() : boolean
         + getDamage() : int
-        + setMaxMove(max_move : int) : void
+        + setMaxMove(maxMove : int) : void
         - inverseDirection() : void
         + move() : void
     }
-
 
     abstract class Entity {
         # pos : Position
         # direction : Point
         # vitesse : float
         - nPos : Position
+
         + Entity(x : float, y : float)
         + Entity(x : float, y : float, vitesse : float)
         + setDirection(dx : int, dy : int) : void
@@ -221,38 +232,41 @@ package "fr.ul.acl.model" {
     }
 
     class TimedGroup {
-        - long duration
-        - long lastTransition
-        - boolean active
-        + void update(long)
+        - duration : long
+        - lastTransition : long
+        - active : boolean
+        + update(time : long) : void
     }
 }
 
 package "fr.ul.acl.view" {
     class GameOverScreen {
-        - {static} int TIME_LIMIT = 120;
-        - {static} int HP_LIMIT = 60;
+        - {static} TIME_LIMIT : int
+        - {static} HP_LIMIT : int
     }
-    class LevelSelectionPanel {
+
+    class LevelSelectionPanel
+
+    class VisualEffect {
+        + {static} getTexture(name : String) : VisualEffect
+        + getCurrentFrame() : BufferedImage
     }
-    class VisualEffect{
-        + {static} VisualEffect getTexture(String)
-        + BufferedImage getCurrentFrame()
-    }
+
     class HachimiPainter {
-        - {static} int TAILLE_CASE
-        - {static} int MAX_WIDTH
-        - {static} int MAX_HEIGHT
-        - {static} int LIGHT_RADIUS
-        - void loadImage(String,String)
-        + void draw(BufferedImage)
-        - void updateCamera()
-        - void drawDarkness(Graphics2D,int,int)
-        - void drawMessage(Graphics2D)
-        - void drawHealthBar(Graphics2D,Hero)
+        - {static} TAILLE_CASE : int
+        - {static} MAX_WIDTH : int
+        - {static} MAX_HEIGHT : int
+        - {static} LIGHT_RADIUS : int
+
+        - loadImage(path : String, name : String) : void
+        + draw(im : BufferedImage) : void
+        - updateCamera() : void
+        - drawDarkness(g : Graphics2D, width : int, height : int) : void
+        - drawMessage(g : Graphics2D) : void
+        - drawHealthBar(g : Graphics2D, hero : Hero) : void
     }
-    class OptionsMenu {
-    }
+
+    class OptionsMenu
 }
 
 ' Trigger relationships
@@ -291,7 +305,7 @@ Entity *-- "1" Position : pos
 Entity *-- "1" Position : nPos
 
 ' Map relationships
-Plateau *-- "0..*" Block : grid
+Plateau *-- "*" Block : grid
 Block --> Type
 
 ' Painter relationships
@@ -310,4 +324,5 @@ GraphicalInterface --> LevelSelectionPanel
 GraphicalInterface --> OptionsMenu
 GraphicalInterface --> HelpReader
 LevelSelectionPanel o-- "*" GameLevel
+
 @enduml
